@@ -194,5 +194,6 @@ jobs:
           git add state/manifest-state.json catalog/catalog.json catalog/SHA256SUMS.txt catalog/catalog.sha256
           if ! git diff --cached --quiet; then
             git commit -m "chore(mirror): sync catalog manifest"
+            git pull --rebase
             git push
           fi

@@ -299,6 +299,7 @@ export async function runProbeCycle({
   outDir,
   dryRun = false,
   filterId = "",
+  filterPlatform = "",
   fetchImpl = globalThis.fetch,
   allowLocalTest = false,
 }) {
@@ -313,6 +314,9 @@ export async function runProbeCycle({
       continue;
     }
     if (filterId && target.id !== filterId) {
+      continue;
+    }
+    if (filterPlatform && target.platform !== filterPlatform) {
       continue;
     }
 
@@ -399,13 +403,22 @@ export async function runProbeCycle({
 }
 
 function parseCliArgs(argv) {
-  const args = { config: "", state: "", outDir: "staging/downloads", dryRun: false, filter: "", allowLocalTest: false };
+  const args = {
+    config: "",
+    state: "",
+    outDir: "staging/downloads",
+    dryRun: false,
+    filter: "",
+    platform: "",
+    allowLocalTest: false,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
     if (token === "--config") args.config = argv[++i];
     else if (token === "--state") args.state = argv[++i];
     else if (token === "--out-dir") args.outDir = argv[++i];
     else if (token === "--filter") args.filter = argv[++i];
+    else if (token === "--platform") args.platform = argv[++i];
     else if (token === "--dry-run") args.dryRun = true;
     else if (token === "--allow-local-test") args.allowLocalTest = true;
   }
@@ -416,7 +429,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const args = parseCliArgs(process.argv.slice(2));
   if (!args.config || !args.state) {
     console.error(
-      "Usage: node probe-upstream.mjs --config <upstream-sources.json> --state <state.json> [--out-dir <dir>] [--dry-run]",
+      "Usage: node probe-upstream.mjs --config <upstream-sources.json> --state <state.json> [--out-dir <dir>] [--platform <plat>] [--dry-run]",
     );
     process.exit(1);
   }
@@ -429,6 +442,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     outDir: path.resolve(args.outDir),
     dryRun: args.dryRun,
     filterId: args.filter,
+    filterPlatform: args.platform,
     allowLocalTest: args.allowLocalTest,
   });
   if (!args.dryRun && result.changed.length > 0) {

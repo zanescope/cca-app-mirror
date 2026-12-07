@@ -1,5 +1,49 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T00:00:00Z",
-  "entries": {}
+  "updatedAt": "2026-12-07T19:35:48Z",
+  "entries": {
+    "codex-desktop:windows-x64": {
+      "id": "codex-desktop",
+      "kind": "desktop",
+      "platform": "windows-x64",
+      "version": "26.1201.41126",
+      "installerKind": "native-installer",
+      "sizeBytes": 727816422,
+      "sha256": "e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff",
+      "fileName": "Codex-26.1201.41126-windows-x64.msix",
+      "objectKey": "codex-desktop/26.1201.41126/windows-x64/Codex-26.1201.41126-windows-x64.msix",
+      "releaseTag": "codex-desktop-26.1201.41126",
+      "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix",
+      "systemProductId": "9PLM9XGG6VKS",
+      "syncedAt": "2026-12-07T19:35:23Z"
+    },
+    "claude-desktop:windows-x64": {
+      "id": "claude-desktop",
+      "kind": "desktop",
+      "platform": "windows-x64",
+      "version": "18.35363.2",
+      "installerKind": "native-installer",
+      "sizeBytes": 289163936,
+      "sha256": "a7571a29b19dc361d6c723f386adbae3368a107e409e29d1d0634e50078cc51c",
+      "fileName": "Claude-18.35363.2-windows-x64.exe",
+      "objectKey": "claude-desktop/18.35363.2/windows-x64/Claude-18.35363.2-windows-x64.exe",
+      "releaseTag": "claude-desktop-18.35363.2",
+      "upstreamUrl": "https://downloads.claude.ai/releases/win32/x64/18.35363.2/Claude-46c892d3651cef29a7cebafbbdd8b13e91f4be30.exe",
+      "syncedAt": "2026-12-07T19:35:39Z"
+    },
+    "antigravity-desktop:windows-x64": {
+      "id": "antigravity-desktop",
+      "kind": "desktop",
+      "platform": "windows-x64",
+      "version": "2.0.6",
+      "installerKind": "native-installer",
+      "sizeBytes": 143766400,
+      "sha256": "6be1f449426ad92880e55c49158f3dfd3dbd7bac050c1a83de5abc3c2febf4cf",
+      "fileName": "Antigravity-2.0.6-windows-x64.exe",
+      "objectKey": "antigravity-desktop/2.0.6/windows-x64/Antigravity-2.0.6-windows-x64.exe",
+      "releaseTag": "antigravity-desktop-2.0.6",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.0.6-5413878570549248/windows-x64/Antigravity-x64.exe",
+      "syncedAt": "2026-12-07T19:35:48Z"
+    }
+  }
 }

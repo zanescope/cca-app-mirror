@@ -1,0 +1,3 @@
+6be1f449426ad92880e55c49158f3dfd3dbd7bac050c1a83de5abc3c2febf4cf  antigravity-desktop/2.0.6/windows-x64/Antigravity-2.0.6-windows-x64.exe
+a7571a29b19dc361d6c723f386adbae3368a107e409e29d1d0634e50078cc51c  claude-desktop/18.35363.2/windows-x64/Claude-18.35363.2-windows-x64.exe
+e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff  codex-desktop/26.1201.41126/windows-x64/Codex-26.1201.41126-windows-x64.msix
