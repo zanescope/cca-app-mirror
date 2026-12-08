@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-07T19:36:10Z",
+  "publishedAt": "2026-12-08T02:43:10Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -10,22 +10,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "2.0.6",
+      "version": "2.38.0",
       "installerKind": "native-installer",
-      "sizeBytes": 143766400,
-      "sha256": "6be1f449426ad92880e55c49158f3dfd3dbd7bac050c1a83de5abc3c2febf4cf",
+      "sizeBytes": 173276120,
+      "sha256": "4f083e3856f7f4741baa797a355bac443ba4207e9d4b87ec8fae424842098d5d",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.0.6/Antigravity-2.0.6-windows-x64.exe"
-        },
-        {
-          "kind": "official",
-          "regionHint": "global",
-          "priority": 2,
-          "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.0.6-5413878570549248/windows-x64/Antigravity-x64.exe"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.38.0/Antigravity-2.38.0-windows-x64.exe"
         }
       ]
     },
@@ -43,12 +37,6 @@
           "regionHint": "global",
           "priority": 1,
           "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.35363.2/Claude-18.35363.2-windows-x64.exe"
-        },
-        {
-          "kind": "official",
-          "regionHint": "global",
-          "priority": 2,
-          "url": "https://downloads.claude.ai/releases/win32/x64/18.35363.2/Claude-46c892d3651cef29a7cebafbbdd8b13e91f4be30.exe"
         }
       ]
     },
@@ -66,12 +54,6 @@
           "regionHint": "global",
           "priority": 1,
           "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1201.41126/Codex-26.1201.41126-windows-x64.msix"
-        },
-        {
-          "kind": "official",
-          "regionHint": "global",
-          "priority": 2,
-          "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix"
         }
       ],
       "systemProductId": "9PLM9XGG6VKS"
