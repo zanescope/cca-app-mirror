@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T19:35:48Z",
+  "updatedAt": "2026-12-08T02:38:15Z",
   "entries": {
     "codex-desktop:windows-x64": {
       "id": "codex-desktop",
@@ -35,15 +35,15 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "2.0.6",
+      "version": "2.38.0",
       "installerKind": "native-installer",
-      "sizeBytes": 143766400,
-      "sha256": "6be1f449426ad92880e55c49158f3dfd3dbd7bac050c1a83de5abc3c2febf4cf",
-      "fileName": "Antigravity-2.0.6-windows-x64.exe",
-      "objectKey": "antigravity-desktop/2.0.6/windows-x64/Antigravity-2.0.6-windows-x64.exe",
-      "releaseTag": "antigravity-desktop-2.0.6",
-      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.0.6-5413878570549248/windows-x64/Antigravity-x64.exe",
-      "syncedAt": "2026-12-07T19:35:48Z"
+      "sizeBytes": 173276120,
+      "sha256": "4f083e3856f7f4741baa797a355bac443ba4207e9d4b87ec8fae424842098d5d",
+      "fileName": "Antigravity-2.38.0-windows-x64.exe",
+      "objectKey": "antigravity-desktop/2.38.0/windows-x64/Antigravity-2.38.0-windows-x64.exe",
+      "releaseTag": "antigravity-desktop-2.38.0",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
+      "syncedAt": "2026-12-08T02:38:15Z"
     }
   }
 }
