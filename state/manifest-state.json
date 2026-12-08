@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T02:38:15Z",
+  "updatedAt": "2026-12-08T06:31:39Z",
   "entries": {
     "codex-desktop:windows-x64": {
       "id": "codex-desktop",
@@ -44,6 +44,104 @@
       "releaseTag": "antigravity-desktop-2.38.0",
       "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
       "syncedAt": "2026-12-08T02:38:15Z"
+    },
+    "codex-desktop:macos-arm64": {
+      "id": "codex-desktop",
+      "kind": "desktop",
+      "platform": "macos-arm64",
+      "version": "26.1201.41126",
+      "installerKind": "native-installer",
+      "sizeBytes": 648568601,
+      "sha256": "a4843925893ed66060e8b3c9ae7a77f5556b0b9edf93348e22fd5331dc806e13",
+      "fileName": "Codex-26.1201.41126-macos-arm64.zip",
+      "objectKey": "codex-desktop/26.1201.41126/macos-arm64/Codex-26.1201.41126-macos-arm64.zip",
+      "releaseTag": "codex-desktop-26.1201.41126",
+      "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1201.41126.zip",
+      "syncedAt": "2026-12-08T06:31:26Z"
+    },
+    "claude-desktop:macos-arm64": {
+      "id": "claude-desktop",
+      "kind": "desktop",
+      "platform": "macos-arm64",
+      "version": "18.35363.2",
+      "installerKind": "native-installer",
+      "sizeBytes": 409802816,
+      "sha256": "be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846",
+      "fileName": "Claude-18.35363.2-macos-universal.dmg",
+      "objectKey": "claude-desktop/18.35363.2/macos-arm64/Claude-18.35363.2-macos-universal.dmg",
+      "releaseTag": "claude-desktop-18.35363.2",
+      "upstreamUrl": "https://downloads.claude.ai/releases/darwin/universal/18.35363.2/Claude-46c892d3651cef29a7cebafbbdd8b13e91f4be30.dmg",
+      "syncedAt": "2026-12-08T06:31:29Z"
+    },
+    "claude-desktop:macos-x64": {
+      "id": "claude-desktop",
+      "kind": "desktop",
+      "platform": "macos-x64",
+      "version": "18.35363.2",
+      "installerKind": "native-installer",
+      "sizeBytes": 409802816,
+      "sha256": "be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846",
+      "fileName": "Claude-18.35363.2-macos-x64.dmg",
+      "objectKey": "claude-desktop/18.35363.2/macos-x64/Claude-18.35363.2-macos-x64.dmg",
+      "releaseTag": "claude-desktop-18.35363.2",
+      "upstreamUrl": "https://downloads.claude.ai/releases/darwin/universal/18.35363.2/Claude-46c892d3651cef29a7cebafbbdd8b13e91f4be30.dmg",
+      "syncedAt": "2026-12-08T06:31:30Z"
+    },
+    "claude-desktop:linux-x64": {
+      "id": "claude-desktop",
+      "kind": "desktop",
+      "platform": "linux-x64",
+      "version": "18.35363.2",
+      "installerKind": "native-installer",
+      "sizeBytes": 195787872,
+      "sha256": "524f1235f3d5b49bcd7351569def75c5744155d81db4f1c2d05c42e94f40ea40",
+      "fileName": "Claude-18.35363.2-linux-x64.deb",
+      "objectKey": "claude-desktop/18.35363.2/linux-x64/Claude-18.35363.2-linux-x64.deb",
+      "releaseTag": "claude-desktop-18.35363.2",
+      "upstreamUrl": "https://downloads.claude.ai/releases/linux/x64/18.35363.2/Claude-46c892d3651cef29a7cebafbbdd8b13e91f4be30.deb",
+      "syncedAt": "2026-12-08T06:31:32Z"
+    },
+    "antigravity-desktop:macos-arm64": {
+      "id": "antigravity-desktop",
+      "kind": "desktop",
+      "platform": "macos-arm64",
+      "version": "2.38.0",
+      "installerKind": "native-installer",
+      "sizeBytes": 218014139,
+      "sha256": "36e2d952cba680c392f54c69485202ebd25336c8e7a86e9e62467cc645611c07",
+      "fileName": "Antigravity-2.38.0-macos-arm64.zip",
+      "objectKey": "antigravity-desktop/2.38.0/macos-arm64/Antigravity-2.38.0-macos-arm64.zip",
+      "releaseTag": "antigravity-desktop-2.38.0",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.zip",
+      "syncedAt": "2026-12-08T06:31:34Z"
+    },
+    "antigravity-desktop:macos-x64": {
+      "id": "antigravity-desktop",
+      "kind": "desktop",
+      "platform": "macos-x64",
+      "version": "2.38.0",
+      "installerKind": "native-installer",
+      "sizeBytes": 226168490,
+      "sha256": "bf782af49b365139c6216e593ce0a9464f94a26fc8689316bd09ce39e0109812",
+      "fileName": "Antigravity-2.38.0-macos-x64.zip",
+      "objectKey": "antigravity-desktop/2.38.0/macos-x64/Antigravity-2.38.0-macos-x64.zip",
+      "releaseTag": "antigravity-desktop-2.38.0",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-x64/Antigravity.zip",
+      "syncedAt": "2026-12-08T06:31:36Z"
+    },
+    "antigravity-desktop:linux-x64": {
+      "id": "antigravity-desktop",
+      "kind": "desktop",
+      "platform": "linux-x64",
+      "version": "2.38.0",
+      "installerKind": "native-installer",
+      "sizeBytes": 185010892,
+      "sha256": "d74c5a9747db8ea9aef06aadb83ec39ef767a9e4b2724a7dd8a91351e29d9ed7",
+      "fileName": "Antigravity-2.38.0-linux-x64.deb",
+      "objectKey": "antigravity-desktop/2.38.0/linux-x64/Antigravity-2.38.0-linux-x64.deb",
+      "releaseTag": "antigravity-desktop-2.38.0",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.deb",
+      "syncedAt": "2026-12-08T06:31:39Z"
     }
   }
 }

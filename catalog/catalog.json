@@ -1,11 +1,62 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-08T02:43:10Z",
+  "publishedAt": "2026-12-08T06:32:49Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
   ],
   "apps": [
+    {
+      "id": "antigravity-desktop",
+      "kind": "desktop",
+      "platform": "linux-x64",
+      "version": "2.38.0",
+      "installerKind": "native-installer",
+      "sizeBytes": 185010892,
+      "sha256": "d74c5a9747db8ea9aef06aadb83ec39ef767a9e4b2724a7dd8a91351e29d9ed7",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.38.0/Antigravity-2.38.0-linux-x64.deb"
+        }
+      ]
+    },
+    {
+      "id": "antigravity-desktop",
+      "kind": "desktop",
+      "platform": "macos-arm64",
+      "version": "2.38.0",
+      "installerKind": "native-installer",
+      "sizeBytes": 218014139,
+      "sha256": "36e2d952cba680c392f54c69485202ebd25336c8e7a86e9e62467cc645611c07",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.38.0/Antigravity-2.38.0-macos-arm64.zip"
+        }
+      ]
+    },
+    {
+      "id": "antigravity-desktop",
+      "kind": "desktop",
+      "platform": "macos-x64",
+      "version": "2.38.0",
+      "installerKind": "native-installer",
+      "sizeBytes": 226168490,
+      "sha256": "bf782af49b365139c6216e593ce0a9464f94a26fc8689316bd09ce39e0109812",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.38.0/Antigravity-2.38.0-macos-x64.zip"
+        }
+      ]
+    },
     {
       "id": "antigravity-desktop",
       "kind": "desktop",
@@ -26,6 +77,57 @@
     {
       "id": "claude-desktop",
       "kind": "desktop",
+      "platform": "linux-x64",
+      "version": "18.35363.2",
+      "installerKind": "native-installer",
+      "sizeBytes": 195787872,
+      "sha256": "524f1235f3d5b49bcd7351569def75c5744155d81db4f1c2d05c42e94f40ea40",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.35363.2/Claude-18.35363.2-linux-x64.deb"
+        }
+      ]
+    },
+    {
+      "id": "claude-desktop",
+      "kind": "desktop",
+      "platform": "macos-arm64",
+      "version": "18.35363.2",
+      "installerKind": "native-installer",
+      "sizeBytes": 409802816,
+      "sha256": "be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.35363.2/Claude-18.35363.2-macos-universal.dmg"
+        }
+      ]
+    },
+    {
+      "id": "claude-desktop",
+      "kind": "desktop",
+      "platform": "macos-x64",
+      "version": "18.35363.2",
+      "installerKind": "native-installer",
+      "sizeBytes": 409802816,
+      "sha256": "be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.35363.2/Claude-18.35363.2-macos-x64.dmg"
+        }
+      ]
+    },
+    {
+      "id": "claude-desktop",
+      "kind": "desktop",
       "platform": "windows-x64",
       "version": "18.35363.2",
       "installerKind": "native-installer",
@@ -37,6 +139,23 @@
           "regionHint": "global",
           "priority": 1,
           "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.35363.2/Claude-18.35363.2-windows-x64.exe"
+        }
+      ]
+    },
+    {
+      "id": "codex-desktop",
+      "kind": "desktop",
+      "platform": "macos-arm64",
+      "version": "26.1201.41126",
+      "installerKind": "native-installer",
+      "sizeBytes": 648568601,
+      "sha256": "a4843925893ed66060e8b3c9ae7a77f5556b0b9edf93348e22fd5331dc806e13",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1201.41126/Codex-26.1201.41126-macos-arm64.zip"
         }
       ]
     },
