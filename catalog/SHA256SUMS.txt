@@ -1,10 +1,10 @@
-36e2d952cba680c392f54c69485202ebd25336c8e7a86e9e62467cc645611c07  antigravity-desktop/2.38.0/macos-arm64/Antigravity-2.38.0-macos-arm64.zip
-4f083e3856f7f4741baa797a355bac443ba4207e9d4b87ec8fae424842098d5d  antigravity-desktop/2.38.0/windows-x64/Antigravity-2.38.0-windows-x64.exe
+1ec24fc86139629d4a678bc8c0ceb9948c2f8e5591694b3b02abfbac8ac9eb39  antigravity-desktop/2.39.0/windows-x64/Antigravity-2.39.0-windows-x64.exe
+27c52c2dd1caad6c4a1c5195b32810a5fbfdaa5fa078487d8b092509eb3b503f  antigravity-desktop/2.39.0/macos-x64/Antigravity-2.39.0-macos-x64.zip
 524f1235f3d5b49bcd7351569def75c5744155d81db4f1c2d05c42e94f40ea40  claude-desktop/18.35363.2/linux-x64/Claude-18.35363.2-linux-x64.deb
-a4843925893ed66060e8b3c9ae7a77f5556b0b9edf93348e22fd5331dc806e13  codex-desktop/26.1201.41126/macos-arm64/Codex-26.1201.41126-macos-arm64.zip
+83a8cb609b69107e5a384c1aba22b4592b2b3781391aa1e3dbb39909fb34ad2c  antigravity-desktop/2.39.0/macos-arm64/Antigravity-2.39.0-macos-arm64.zip
+9e41b762c79b4bb5463e5bc7b75cce30099394cb444f41be8c1b98a447802f0e  codex-desktop/26.1204.51411/macos-arm64/Codex-26.1204.51411-macos-arm64.zip
 a7571a29b19dc361d6c723f386adbae3368a107e409e29d1d0634e50078cc51c  claude-desktop/18.35363.2/windows-x64/Claude-18.35363.2-windows-x64.exe
+b5445a3fd4ba198649fd5532d89c6852f1e92c26095afe2b03a0c493d0273cd9  antigravity-desktop/2.39.0/linux-x64/Antigravity-2.39.0-linux-x64.deb
 be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846  claude-desktop/18.35363.2/macos-arm64/Claude-18.35363.2-macos-universal.dmg
 be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846  claude-desktop/18.35363.2/macos-x64/Claude-18.35363.2-macos-x64.dmg
-bf782af49b365139c6216e593ce0a9464f94a26fc8689316bd09ce39e0109812  antigravity-desktop/2.38.0/macos-x64/Antigravity-2.38.0-macos-x64.zip
-d74c5a9747db8ea9aef06aadb83ec39ef767a9e4b2724a7dd8a91351e29d9ed7  antigravity-desktop/2.38.0/linux-x64/Antigravity-2.38.0-linux-x64.deb
 e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff  codex-desktop/26.1201.41126/windows-x64/Codex-26.1201.41126-windows-x64.msix
