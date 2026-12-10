@@ -1,10 +1,10 @@
+0a8feae113bcbd4e4517fc070afbbe9c6fcb5345101024b003d7ea00842c1329  claude-desktop/18.57950.2/windows-x64/Claude-18.57950.2-windows-x64.exe
 1ec24fc86139629d4a678bc8c0ceb9948c2f8e5591694b3b02abfbac8ac9eb39  antigravity-desktop/2.39.0/windows-x64/Antigravity-2.39.0-windows-x64.exe
 27c52c2dd1caad6c4a1c5195b32810a5fbfdaa5fa078487d8b092509eb3b503f  antigravity-desktop/2.39.0/macos-x64/Antigravity-2.39.0-macos-x64.zip
-524f1235f3d5b49bcd7351569def75c5744155d81db4f1c2d05c42e94f40ea40  claude-desktop/18.35363.2/linux-x64/Claude-18.35363.2-linux-x64.deb
 83a8cb609b69107e5a384c1aba22b4592b2b3781391aa1e3dbb39909fb34ad2c  antigravity-desktop/2.39.0/macos-arm64/Antigravity-2.39.0-macos-arm64.zip
 9e41b762c79b4bb5463e5bc7b75cce30099394cb444f41be8c1b98a447802f0e  codex-desktop/26.1204.51411/macos-arm64/Codex-26.1204.51411-macos-arm64.zip
-a7571a29b19dc361d6c723f386adbae3368a107e409e29d1d0634e50078cc51c  claude-desktop/18.35363.2/windows-x64/Claude-18.35363.2-windows-x64.exe
 b5445a3fd4ba198649fd5532d89c6852f1e92c26095afe2b03a0c493d0273cd9  antigravity-desktop/2.39.0/linux-x64/Antigravity-2.39.0-linux-x64.deb
-be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846  claude-desktop/18.35363.2/macos-arm64/Claude-18.35363.2-macos-universal.dmg
-be35900ef5b0c11db76fc7121d07cdb3dbe8b24fd3d11acf236437a1172b1846  claude-desktop/18.35363.2/macos-x64/Claude-18.35363.2-macos-x64.dmg
-e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff  codex-desktop/26.1201.41126/windows-x64/Codex-26.1201.41126-windows-x64.msix
+d1f70fc6b6c7c798c523a5d4a5cc972dc64eac8acec8030cc73c2e8087e15985  claude-desktop/18.57950.2/macos-arm64/Claude-18.57950.2-macos-universal.dmg
+d1f70fc6b6c7c798c523a5d4a5cc972dc64eac8acec8030cc73c2e8087e15985  claude-desktop/18.57950.2/macos-x64/Claude-18.57950.2-macos-x64.dmg
+de426079f44620487d159b368d3129ebd6bd88d9756ef9dceb4104896dbbb8f4  claude-desktop/18.57950.2/linux-x64/Claude-18.57950.2-linux-x64.deb
+e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff  codex-desktop/26.1204.61741/windows-x64/Codex-26.1204.61741-windows-x64.msix
