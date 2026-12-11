@@ -1,10 +1,10 @@
-0a8feae113bcbd4e4517fc070afbbe9c6fcb5345101024b003d7ea00842c1329  claude-desktop/18.57950.2/windows-x64/Claude-18.57950.2-windows-x64.exe
 1ec24fc86139629d4a678bc8c0ceb9948c2f8e5591694b3b02abfbac8ac9eb39  antigravity-desktop/2.39.0/windows-x64/Antigravity-2.39.0-windows-x64.exe
 27c52c2dd1caad6c4a1c5195b32810a5fbfdaa5fa078487d8b092509eb3b503f  antigravity-desktop/2.39.0/macos-x64/Antigravity-2.39.0-macos-x64.zip
+41a377c18e6e53ce02b7f7b7a2533f150c15613cb59b7a960bda9f839a8628ac  claude-desktop/19.9903.0/linux-x64/Claude-19.9903.0-linux-x64.deb
 83a8cb609b69107e5a384c1aba22b4592b2b3781391aa1e3dbb39909fb34ad2c  antigravity-desktop/2.39.0/macos-arm64/Antigravity-2.39.0-macos-arm64.zip
-9e41b762c79b4bb5463e5bc7b75cce30099394cb444f41be8c1b98a447802f0e  codex-desktop/26.1204.51411/macos-arm64/Codex-26.1204.51411-macos-arm64.zip
+99669c09ac79d743834cd775d3790737f9489a29d365844e9d930c287e8f726f  claude-desktop/19.9903.0/windows-x64/Claude-19.9903.0-windows-x64.exe
+b00cd55b4c3d8819ec50a5f1e75bbed8a52e79176e96e7de3b2fdc092b9168ba  codex-desktop/26.1209.21055/macos-arm64/Codex-26.1209.21055-macos-arm64.zip
 b5445a3fd4ba198649fd5532d89c6852f1e92c26095afe2b03a0c493d0273cd9  antigravity-desktop/2.39.0/linux-x64/Antigravity-2.39.0-linux-x64.deb
-d1f70fc6b6c7c798c523a5d4a5cc972dc64eac8acec8030cc73c2e8087e15985  claude-desktop/18.57950.2/macos-arm64/Claude-18.57950.2-macos-universal.dmg
-d1f70fc6b6c7c798c523a5d4a5cc972dc64eac8acec8030cc73c2e8087e15985  claude-desktop/18.57950.2/macos-x64/Claude-18.57950.2-macos-x64.dmg
-de426079f44620487d159b368d3129ebd6bd88d9756ef9dceb4104896dbbb8f4  claude-desktop/18.57950.2/linux-x64/Claude-18.57950.2-linux-x64.deb
-e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff  codex-desktop/26.1204.61741/windows-x64/Codex-26.1204.61741-windows-x64.msix
+c39cfbed5350073b43b99b5056cff3cbe602675f2bbcdd5ea62d48a39847b251  claude-desktop/19.9903.0/macos-arm64/Claude-19.9903.0-macos-universal.dmg
+c39cfbed5350073b43b99b5056cff3cbe602675f2bbcdd5ea62d48a39847b251  claude-desktop/19.9903.0/macos-x64/Claude-19.9903.0-macos-x64.dmg
+e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff  codex-desktop/26.1209.21055/windows-x64/Codex-26.1209.21055-windows-x64.msix

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-10T07:51:11Z",
+  "publishedAt": "2026-12-11T01:12:03Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -78,16 +78,16 @@
       "id": "claude-desktop",
       "kind": "desktop",
       "platform": "linux-x64",
-      "version": "18.57950.2",
+      "version": "19.9903.0",
       "installerKind": "native-installer",
-      "sizeBytes": 204696840,
-      "sha256": "de426079f44620487d159b368d3129ebd6bd88d9756ef9dceb4104896dbbb8f4",
+      "sizeBytes": 204783632,
+      "sha256": "41a377c18e6e53ce02b7f7b7a2533f150c15613cb59b7a960bda9f839a8628ac",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.57950.2/Claude-18.57950.2-linux-x64.deb"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-19.9903.0/Claude-19.9903.0-linux-x64.deb"
         }
       ]
     },
@@ -95,16 +95,16 @@
       "id": "claude-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "18.57950.2",
+      "version": "19.9903.0",
       "installerKind": "native-installer",
-      "sizeBytes": 446778925,
-      "sha256": "d1f70fc6b6c7c798c523a5d4a5cc972dc64eac8acec8030cc73c2e8087e15985",
+      "sizeBytes": 449545733,
+      "sha256": "c39cfbed5350073b43b99b5056cff3cbe602675f2bbcdd5ea62d48a39847b251",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.57950.2/Claude-18.57950.2-macos-universal.dmg"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-19.9903.0/Claude-19.9903.0-macos-universal.dmg"
         }
       ]
     },
@@ -112,16 +112,16 @@
       "id": "claude-desktop",
       "kind": "desktop",
       "platform": "macos-x64",
-      "version": "18.57950.2",
+      "version": "19.9903.0",
       "installerKind": "native-installer",
-      "sizeBytes": 446778925,
-      "sha256": "d1f70fc6b6c7c798c523a5d4a5cc972dc64eac8acec8030cc73c2e8087e15985",
+      "sizeBytes": 449545733,
+      "sha256": "c39cfbed5350073b43b99b5056cff3cbe602675f2bbcdd5ea62d48a39847b251",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.57950.2/Claude-18.57950.2-macos-x64.dmg"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-19.9903.0/Claude-19.9903.0-macos-x64.dmg"
         }
       ]
     },
@@ -129,16 +129,16 @@
       "id": "claude-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "18.57950.2",
+      "version": "19.9903.0",
       "installerKind": "native-installer",
-      "sizeBytes": 297326752,
-      "sha256": "0a8feae113bcbd4e4517fc070afbbe9c6fcb5345101024b003d7ea00842c1329",
+      "sizeBytes": 298840736,
+      "sha256": "99669c09ac79d743834cd775d3790737f9489a29d365844e9d930c287e8f726f",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-18.57950.2/Claude-18.57950.2-windows-x64.exe"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/claude-desktop-19.9903.0/Claude-19.9903.0-windows-x64.exe"
         }
       ]
     },
@@ -146,16 +146,16 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "26.1204.51411",
+      "version": "26.1209.21055",
       "installerKind": "native-installer",
-      "sizeBytes": 665122421,
-      "sha256": "9e41b762c79b4bb5463e5bc7b75cce30099394cb444f41be8c1b98a447802f0e",
+      "sizeBytes": 677796849,
+      "sha256": "b00cd55b4c3d8819ec50a5f1e75bbed8a52e79176e96e7de3b2fdc092b9168ba",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1204.51411/Codex-26.1204.51411-macos-arm64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1209.21055/Codex-26.1209.21055-macos-arm64.zip"
         }
       ]
     },
@@ -163,7 +163,7 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1204.61741",
+      "version": "26.1209.21055",
       "installerKind": "native-installer",
       "sizeBytes": 727816422,
       "sha256": "e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff",
@@ -172,7 +172,7 @@
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1204.61741/Codex-26.1204.61741-windows-x64.msix"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1209.21055/Codex-26.1209.21055-windows-x64.msix"
         }
       ],
       "systemProductId": "9PLM9XGG6VKS"
