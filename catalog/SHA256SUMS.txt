@@ -1,10 +1,10 @@
-1ec24fc86139629d4a678bc8c0ceb9948c2f8e5591694b3b02abfbac8ac9eb39  antigravity-desktop/2.39.0/windows-x64/Antigravity-2.39.0-windows-x64.exe
-27c52c2dd1caad6c4a1c5195b32810a5fbfdaa5fa078487d8b092509eb3b503f  antigravity-desktop/2.39.0/macos-x64/Antigravity-2.39.0-macos-x64.zip
-3559ec79cb2db287164adbe57dd735d51a8f62f08b2848c20b676752ebb9b49b  codex-desktop/26.1209.21633/macos-arm64/Codex-26.1209.21633-macos-arm64.zip
-536a273b11764d27e3cc1bdfa961405e8649d3fada3b0b8d1f2a59cf330da899  codex-desktop/26.1209.21633/windows-x64/Codex-26.1209.21633-windows-x64.msix
-83a8cb609b69107e5a384c1aba22b4592b2b3781391aa1e3dbb39909fb34ad2c  antigravity-desktop/2.39.0/macos-arm64/Antigravity-2.39.0-macos-arm64.zip
+303a0ba884ff7d4ca9b286f792e52b1a0a31cbf2da6389f5d50301f6ef24cd40  antigravity-desktop/2.40.0/windows-x64/Antigravity-2.40.0-windows-x64.exe
+4b6fc1049746deea2fc906d34c341f8618d2f50ec6b609a015ded83a8a4d0ed4  antigravity-desktop/2.40.0/macos-x64/Antigravity-2.40.0-macos-x64.zip
+603e38dad5e1e50c7e206045291f786048849a28ceafc03bef57382ff04f9ef2  codex-desktop/26.1209.32027/windows-x64/Codex-26.1209.32027-windows-x64.msix
+8953b2422557bb9b72d8174b7c8475bbb3d36266b88bd142178b6cdfe3b5c29c  codex-desktop/26.1209.32027/macos-arm64/Codex-26.1209.32027-macos-arm64.zip
 8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3  claude-desktop/19.9903.1/linux-x64/Claude-19.9903.1-linux-x64.deb
+9ac9e79b89a02b47ae62c597b7aec4037ad5cbe2d7651217b83cb1b2230923d3  antigravity-desktop/2.40.0/linux-x64/Antigravity-2.40.0-linux-x64.deb
 b3110916731ad9fd803bd852cc0454543cbe918f3b19573b2c91b90e6dbab7a9  claude-desktop/19.9903.1/macos-arm64/Claude-19.9903.1-macos-universal.dmg
 b3110916731ad9fd803bd852cc0454543cbe918f3b19573b2c91b90e6dbab7a9  claude-desktop/19.9903.1/macos-x64/Claude-19.9903.1-macos-x64.dmg
-b5445a3fd4ba198649fd5532d89c6852f1e92c26095afe2b03a0c493d0273cd9  antigravity-desktop/2.39.0/linux-x64/Antigravity-2.39.0-linux-x64.deb
 c52a69008ba59870ccfd2dd04f85b129ce88ed9e87fb9a8c95c50f4e71c4569f  claude-desktop/19.9903.1/windows-x64/Claude-19.9903.1-windows-x64.exe
+dc1093327f1d14b9006e26780d97bb1a7bbbd1bf3ae0b09dc098dbe57a499f8f  antigravity-desktop/2.40.0/macos-arm64/Antigravity-2.40.0-macos-arm64.zip
