@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T08:38:22Z",
+  "updatedAt": "2026-12-13T00:57:13Z",
   "entries": {
     "codex-desktop:windows-x64": {
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1209.32027",
+      "version": "26.1209.41427",
       "installerKind": "native-installer",
-      "sizeBytes": 773568003,
-      "sha256": "603e38dad5e1e50c7e206045291f786048849a28ceafc03bef57382ff04f9ef2",
-      "fileName": "Codex-26.1209.32027-windows-x64.msix",
-      "objectKey": "codex-desktop/26.1209.32027/windows-x64/Codex-26.1209.32027-windows-x64.msix",
-      "releaseTag": "codex-desktop-26.1209.32027",
+      "sizeBytes": 773648932,
+      "sha256": "1aa8ffb21f9fe42cacc6070af23359938aa4dab2279f2e13c923f5caa6850127",
+      "fileName": "Codex-26.1209.41427-windows-x64.msix",
+      "objectKey": "codex-desktop/26.1209.41427/windows-x64/Codex-26.1209.41427-windows-x64.msix",
+      "releaseTag": "codex-desktop-26.1209.41427",
       "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix",
       "systemProductId": "9PLM9XGG6VKS",
-      "syncedAt": "2026-12-12T08:38:14Z"
+      "syncedAt": "2026-12-13T00:57:09Z"
     },
     "claude-desktop:windows-x64": {
       "id": "claude-desktop",
@@ -49,15 +49,15 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "26.1209.32027",
+      "version": "26.1209.41427",
       "installerKind": "native-installer",
-      "sizeBytes": 687680377,
-      "sha256": "8953b2422557bb9b72d8174b7c8475bbb3d36266b88bd142178b6cdfe3b5c29c",
-      "fileName": "Codex-26.1209.32027-macos-arm64.zip",
-      "objectKey": "codex-desktop/26.1209.32027/macos-arm64/Codex-26.1209.32027-macos-arm64.zip",
-      "releaseTag": "codex-desktop-26.1209.32027",
-      "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.32027.zip",
-      "syncedAt": "2026-12-12T08:38:16Z"
+      "sizeBytes": 687848632,
+      "sha256": "59bd34ec425dd37eec7e8f586c1c9bae3fc45bd97579d5da3043c1c6a77ba411",
+      "fileName": "Codex-26.1209.41427-macos-arm64.zip",
+      "objectKey": "codex-desktop/26.1209.41427/macos-arm64/Codex-26.1209.41427-macos-arm64.zip",
+      "releaseTag": "codex-desktop-26.1209.41427",
+      "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip",
+      "syncedAt": "2026-12-13T00:57:12Z"
     },
     "claude-desktop:macos-arm64": {
       "id": "claude-desktop",
