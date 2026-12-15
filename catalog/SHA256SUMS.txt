@@ -1,10 +1,10 @@
-2f4e1be126ac455a9fe7cbad349b9cbca561ee4880aa21b9cd24896aca95eac0  antigravity-desktop/2.40.1/windows-x64/Antigravity-2.40.1-windows-x64.exe
+03972b39e6f3537565ab736a88d180a475f04482cb6b05163ead58e8213c3ba7  antigravity-desktop/2.41.1/macos-x64/Antigravity-2.41.1-macos-x64.zip
+18a2027706dbf7f556fbfaea71ad50f1cc8cb9508d4b10d3b2ae698a9f8f053e  antigravity-desktop/2.41.1/windows-x64/Antigravity-2.41.1-windows-x64.exe
+44aa7d35e7a6928e7f3a3a759a69848625e2742db0e32cb11a4a6eeb1bf2c317  codex-desktop/26.1212.32238/windows-x64/Codex-26.1212.32238-windows-x64.msix
+54780ce75b1cd2ed86891b67bcb59ca0351122580beea4dc45ab193c3c5fd6c8  codex-desktop/26.1212.32238/macos-arm64/Codex-26.1212.32238-macos-arm64.zip
+5dad6fffb6dce40f48c9ae298e565b977e5b8c601af9cbebf1f6699eeb152205  antigravity-desktop/2.41.1/macos-arm64/Antigravity-2.41.1-macos-arm64.zip
 8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3  claude-desktop/19.9903.1/linux-x64/Claude-19.9903.1-linux-x64.deb
-8c0135296101d5524aa3614a10d8926e658265d85282c2ed410b8fec1fd38b39  antigravity-desktop/2.40.1/linux-x64/Antigravity-2.40.1-linux-x64.deb
-a8332edc6e06a644bfff218ff2cd083a18ef0045c12bce367000a0379e7f3a1c  antigravity-desktop/2.40.1/macos-x64/Antigravity-2.40.1-macos-x64.zip
-acf98c4b5fa75cecbb9ff401aaba4aa614f68a4e3051180e232f4e411c91e198  codex-desktop/26.1212.21740/windows-x64/Codex-26.1212.21740-windows-x64.msix
+9eae6f836681fa7377affc7271a629f844416ba2bbc52d73cc46a0976c9c9b0e  antigravity-desktop/2.41.1/linux-x64/Antigravity-2.41.1-linux-x64.deb
 b3110916731ad9fd803bd852cc0454543cbe918f3b19573b2c91b90e6dbab7a9  claude-desktop/19.9903.1/macos-arm64/Claude-19.9903.1-macos-universal.dmg
 b3110916731ad9fd803bd852cc0454543cbe918f3b19573b2c91b90e6dbab7a9  claude-desktop/19.9903.1/macos-x64/Claude-19.9903.1-macos-x64.dmg
 c52a69008ba59870ccfd2dd04f85b129ce88ed9e87fb9a8c95c50f4e71c4569f  claude-desktop/19.9903.1/windows-x64/Claude-19.9903.1-windows-x64.exe
-eb5e75d6630e578026e7c9fc4592465603f2246eea39afe1a3cbe0aab84cd96b  antigravity-desktop/2.40.1/macos-arm64/Antigravity-2.40.1-macos-arm64.zip
-ffde48e78773064dd022d03b3e2403a935cad306ffc6437ca4a39e9385e28103  codex-desktop/26.1212.21740/macos-arm64/Codex-26.1212.21740-macos-arm64.zip

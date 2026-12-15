@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-14T23:11:21Z",
+  "publishedAt": "2026-12-15T16:57:56Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -10,16 +10,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "linux-x64",
-      "version": "2.40.1",
+      "version": "2.41.1",
       "installerKind": "native-installer",
-      "sizeBytes": 188839484,
-      "sha256": "8c0135296101d5524aa3614a10d8926e658265d85282c2ed410b8fec1fd38b39",
+      "sizeBytes": 197684508,
+      "sha256": "9eae6f836681fa7377affc7271a629f844416ba2bbc52d73cc46a0976c9c9b0e",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.40.1/Antigravity-2.40.1-linux-x64.deb"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.41.1/Antigravity-2.41.1-linux-x64.deb"
         }
       ]
     },
@@ -27,16 +27,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "2.40.1",
+      "version": "2.41.1",
       "installerKind": "native-installer",
-      "sizeBytes": 226514927,
-      "sha256": "eb5e75d6630e578026e7c9fc4592465603f2246eea39afe1a3cbe0aab84cd96b",
+      "sizeBytes": 231880303,
+      "sha256": "5dad6fffb6dce40f48c9ae298e565b977e5b8c601af9cbebf1f6699eeb152205",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.40.1/Antigravity-2.40.1-macos-arm64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.41.1/Antigravity-2.41.1-macos-arm64.zip"
         }
       ]
     },
@@ -44,16 +44,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "macos-x64",
-      "version": "2.40.1",
+      "version": "2.41.1",
       "installerKind": "native-installer",
-      "sizeBytes": 231322884,
-      "sha256": "a8332edc6e06a644bfff218ff2cd083a18ef0045c12bce367000a0379e7f3a1c",
+      "sizeBytes": 236905851,
+      "sha256": "03972b39e6f3537565ab736a88d180a475f04482cb6b05163ead58e8213c3ba7",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.40.1/Antigravity-2.40.1-macos-x64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.41.1/Antigravity-2.41.1-macos-x64.zip"
         }
       ]
     },
@@ -61,16 +61,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "2.40.1",
+      "version": "2.41.1",
       "installerKind": "native-installer",
-      "sizeBytes": 176800136,
-      "sha256": "2f4e1be126ac455a9fe7cbad349b9cbca561ee4880aa21b9cd24896aca95eac0",
+      "sizeBytes": 188742048,
+      "sha256": "18a2027706dbf7f556fbfaea71ad50f1cc8cb9508d4b10d3b2ae698a9f8f053e",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.40.1/Antigravity-2.40.1-windows-x64.exe"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.41.1/Antigravity-2.41.1-windows-x64.exe"
         }
       ]
     },
@@ -146,16 +146,16 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "26.1212.21740",
+      "version": "26.1212.32238",
       "installerKind": "native-installer",
-      "sizeBytes": 718284712,
-      "sha256": "ffde48e78773064dd022d03b3e2403a935cad306ffc6437ca4a39e9385e28103",
+      "sizeBytes": 718810635,
+      "sha256": "54780ce75b1cd2ed86891b67bcb59ca0351122580beea4dc45ab193c3c5fd6c8",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1212.21740/Codex-26.1212.21740-macos-arm64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1212.32238/Codex-26.1212.32238-macos-arm64.zip"
         }
       ]
     },
@@ -163,16 +163,16 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1212.21740",
+      "version": "26.1212.32238",
       "installerKind": "native-installer",
-      "sizeBytes": 776081764,
-      "sha256": "acf98c4b5fa75cecbb9ff401aaba4aa614f68a4e3051180e232f4e411c91e198",
+      "sizeBytes": 776539121,
+      "sha256": "44aa7d35e7a6928e7f3a3a759a69848625e2742db0e32cb11a4a6eeb1bf2c317",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1212.21740/Codex-26.1212.21740-windows-x64.msix"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1212.32238/Codex-26.1212.32238-windows-x64.msix"
         }
       ],
       "systemProductId": "9PLM9XGG6VKS"
