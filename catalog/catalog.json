@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-16T07:58:08Z",
+  "publishedAt": "2026-12-17T18:57:51Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -146,16 +146,16 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "26.1212.42035",
+      "version": "26.1215.22330",
       "installerKind": "native-installer",
-      "sizeBytes": 719001886,
-      "sha256": "aa2f69b873cb77fb5923325e4d74a68b2c59fac11f445a6e9a2705bb90670052",
+      "sizeBytes": 746315347,
+      "sha256": "70ccd16fa213e0b089a6546fe4ac1e9d9d54856fcb70a239fb747f057b31b1fc",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1212.42035/Codex-26.1212.42035-macos-arm64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1215.22330/Codex-26.1215.22330-macos-arm64.zip"
         }
       ]
     },
@@ -163,16 +163,16 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1212.42035",
+      "version": "26.1215.22330",
       "installerKind": "native-installer",
-      "sizeBytes": 776539121,
-      "sha256": "44aa7d35e7a6928e7f3a3a759a69848625e2742db0e32cb11a4a6eeb1bf2c317",
+      "sizeBytes": 776572016,
+      "sha256": "f853968f4fcf54fe6cc72d693ca633fe8094de921d8fea47cff51d6234b31cce",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1212.42035/Codex-26.1212.42035-windows-x64.msix"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1215.22330/Codex-26.1215.22330-windows-x64.msix"
         }
       ],
       "systemProductId": "9PLM9XGG6VKS"
