@@ -66,6 +66,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     cnS3AddressingStyle: args.cnS3AddressingStyle,
   });
 
+  if (Buffer.byteLength(artifacts.catalogJson) > 512 * 1024) throw new Error("Manager catalog size limit exceeded");
   const outDir = path.resolve(args.outDir);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, "catalog.json"), artifacts.catalogJson, "utf8");

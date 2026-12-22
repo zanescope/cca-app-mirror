@@ -10,6 +10,16 @@
   1. **轨道 1（GitHub Releases）**：所有官方原版安装包归档至本仓库 Releases，海外可直连，国内用户可在客户端手动切换自定义 GitHub 代理前缀。
   2. **轨道 2（自建边缘加速 · 可选）**：支持通过 `worker/download-router.mjs` 接入自有 Cloudflare R2（全球零出站流量费）与国内 S3/OSS/COS 预签名 302 分流（按 `CF-IPCountry` 自动路由），直出 `200 OK` 清单与断点续传下载。
 
+## Claude Code 桌面运行组件
+
+既有定时任务每半小时请求一次同步，实际启动时间由 GitHub 调度。手动选择 `claude-desktop` 可同步客户端及其绑定的组件，选择 `claude-code-runtime` 可仅补齐当前镜像。工作流仅在公开仓库主分支使用标准 Ubuntu 执行器。组件只上传到 GitHub Releases，不写入 Actions 缓存、制品、R2 或 S3。
+
+流程只读解包 EXE、DMG、DEB 中的 app.asar，按安装包 SHA-256 复用检测结果。它依据客户端要求的版本检查 Anthropic 压缩版清单原文的 RSA-SHA512 签名及六个平台的大小和摘要。仅当正式签名清单完全匹配时才接受带提交号的预发布路径。绝不执行安装器或客户端脚本，也不跟踪独立 CLI 的 latest。
+
+目录保留当前绑定和最近三组历史版本，旧版 Release 不删除。组件上传后通过 GitHub 回读，验证通过才提交目录。单项探测失败会保留原记录，其他应用可独立更新。使用 `node --test tests/*.test.mjs` 运行本地测试。设置 `GITHUB_REPOSITORY` 为仓库全名后，运行 `node scripts/verify-runtime.mjs` 可仅通过 GitHub 校验线上目录和每个组件，文件保存在 `staging/readback`。
+
+Claude Code 组件保持原始字节，版权归 Anthropic 所有，使用受[上游许可条款](https://github.com/anthropics/claude-code/blob/main/LICENSE.md)约束。
+
 ## 在 `CCA-App-Manager` 中使用
 
 在「安装与卸载 → 切换下载源」中选择或添加清单地址：

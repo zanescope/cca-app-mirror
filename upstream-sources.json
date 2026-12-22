@@ -120,6 +120,7 @@
       "strategy": "electron-updater-yml",
       "feedUrl": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-linux.yml",
       "fileMatchRegex": "\\.deb$",
+      "keepIfFormatMissing": true,
       "fileNameTemplate": "Antigravity-{version}-linux-x64.deb",
       "extension": ".deb"
     }

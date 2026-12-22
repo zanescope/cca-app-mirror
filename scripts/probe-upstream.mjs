@@ -281,6 +281,9 @@ export async function resolveUpstreamCandidate(target, { fetchImpl = globalThis.
     }
     const matcher = target.fileMatchRegex ? new RegExp(target.fileMatchRegex, "i") : null;
     const chosen = matcher ? parsed.files.find((f) => f.url && matcher.test(f.url)) : parsed.files[0];
+    if (!chosen && matcher && target.keepIfFormatMissing && parsed.files.some(f => f.url)) {
+      return null;
+    }
     if (!chosen || !chosen.url) {
       throw new Error(`electron-updater YAML had no matching file for ${target.id}`);
     }
@@ -326,9 +329,10 @@ export async function downloadAndHashFile(
     const candidate = await fetchImpl(current, {
       method: "GET",
       redirect: "manual",
-      headers: { "User-Agent": "cca-mirror-prober/1.0" },
+      headers: { "User-Agent": "cca-mirror-prober/1.0", "Accept-Encoding": "identity" },
     });
     if (candidate.status >= 300 && candidate.status < 400) {
+      await candidate.body?.cancel();
       const location = candidate.headers.get("location");
       if (!location) throw new Error(`Download redirect ${candidate.status} missing Location header.`);
       current = validateUpstreamUrl(new URL(location, current).toString(), { allowLocalTest }).toString();
@@ -421,9 +425,13 @@ export async function runProbeCycle({
       continue;
     }
 
-    const slotKey = `${target.id}:${target.platform}`;
+    const slotKey = target.slotKey || `${target.id}:${target.platform}`;
     const prev = nextEntries[slotKey];
     const candidate = await resolveUpstreamCandidate(target, { fetchImpl, allowLocalTest });
+    if (!candidate) {
+      skipped.push({ slotKey, reason: "format unavailable, keeping previous verified package" });
+      continue;
+    }
 
     const alreadySynced =
       prev &&
@@ -457,7 +465,7 @@ export async function runProbeCycle({
     const downloaded = await downloadAndHashFile(candidate.url, localPath, {
       fetchImpl,
       allowLocalTest,
-      maxBytes: config.maxInstallerBytes || DEFAULT_MAX_INSTALLER_BYTES,
+      maxBytes: Math.min(candidate.expectedSizeBytes || Infinity, config.maxInstallerBytes || DEFAULT_MAX_INSTALLER_BYTES),
     });
     if (candidate.expectedSizeBytes && downloaded.sizeBytes !== candidate.expectedSizeBytes) {
       throw new Error(
@@ -487,6 +495,7 @@ export async function runProbeCycle({
       objectKey,
       releaseTag,
       upstreamUrl: downloaded.finalUrl,
+      ...(target.claudeCodeRelease ? { claudeCodeRelease: target.claudeCodeRelease } : {}),
       ...(candidate.releaseNotesUrl ? { releaseNotesUrl: candidate.releaseNotesUrl } : {}),
       ...(target.systemProductId ? { systemProductId: target.systemProductId } : {}),
       ...(target.binaryName ? { binaryName: target.binaryName } : {}),

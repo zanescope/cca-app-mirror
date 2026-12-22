@@ -5,10 +5,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import crypto from "node:crypto";
+import { platforms, RUNTIME, verifyRelease } from "./claude-release.mjs";
 
 export const ALLOWED_APP_KINDS = new Set(["desktop", "cli"]);
 export const ALLOWED_INSTALLER_KINDS = new Set(["portable-zip", "native-installer", "cli-binary"]);
-export const ALLOWED_PLATFORMS = new Set(["windows-x64", "macos-arm64", "macos-x64", "linux-x64"]);
+export const ALLOWED_PLATFORMS = new Set(platforms);
 export const SHA256_RE = /^[0-9a-fA-F]{64}$/;
 
 export function normalizeBaseUrl(rawUrl) {
@@ -133,7 +134,8 @@ export function buildCatalogArtifacts({
     let nextPriority = 1;
 
     // Explicit custom sources provided directly on the entry take priority if caller specifies them
-    if (Array.isArray(raw.sources) && raw.sources.length > 0) {
+    const runtime = id === RUNTIME;
+    if (!runtime && Array.isArray(raw.sources) && raw.sources.length > 0) {
       for (const src of raw.sources) {
         const parsed = new URL(String(src.url || "").trim());
         if (parsed.protocol !== "https:") {
@@ -158,7 +160,7 @@ export function buildCatalogArtifacts({
       }
     } else {
       // Track 2: Self-hosted Cloudflare Worker geo-routed mirror (CN -> OSS/COS 302, global -> R2)
-      if (cleanWorkerBase && objectKey) {
+      if (!runtime && cleanWorkerBase && objectKey) {
         sources.push({
           kind: "mirror",
           regionHint: "cn",
@@ -167,7 +169,7 @@ export function buildCatalogArtifacts({
         });
       }
       // Optional China GitCode Release mirror (best for small/medium packages within GitCode's file-size limits)
-      if (cleanGitcodeRepo && fileName) {
+      if (!runtime && cleanGitcodeRepo && fileName) {
         sources.push({
           kind: "mirror",
           regionHint: "cn",
@@ -190,7 +192,7 @@ export function buildCatalogArtifacts({
         redirectHosts.add("release-assets.githubusercontent.com");
       }
       // Optional direct official upstream fallback URL
-      if (includeOfficialFallback && raw.upstreamUrl) {
+      if (!runtime && includeOfficialFallback && raw.upstreamUrl) {
         const parsed = new URL(String(raw.upstreamUrl).trim());
         if (parsed.protocol === "https:") {
           sources.push({
@@ -219,6 +221,12 @@ export function buildCatalogArtifacts({
       sha256,
       sources,
     };
+    if (runtime) {
+      const match = verifyRelease(raw.claudeCodeRelease).find(t => t.platform === platform);
+      if (!match || match.version !== version || match.kind !== kind || match.installerKind !== installerKind ||
+          match.sizeBytes !== sizeBytes || match.sha256 !== sha256) throw new Error("Unsigned runtime metadata: " + slotKey);
+      appEntry.claudeCodeRelease = raw.claudeCodeRelease;
+    }
     if (raw.releaseNotesUrl) appEntry.releaseNotesUrl = String(raw.releaseNotesUrl).trim();
     if (raw.systemProductId) appEntry.systemProductId = String(raw.systemProductId).trim();
     if (raw.binaryName) appEntry.binaryName = String(raw.binaryName).trim();

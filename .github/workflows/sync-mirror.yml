@@ -44,31 +44,41 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Checkout mirror repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "22"
 
-      - name: Probe upstream & download changed installers
+      - name: Verify release policy and parsers
+        run: node --test tests/*.test.mjs
+
+      - name: Probe installers and paired Claude Code runtimes
         id: probe
+        env:
+          FILTER_ID: ${{ inputs.filter_id }}
+        run: node scripts/sync-catalog.mjs
+
+      - name: Build canonical catalog.json and SHA256SUMS.txt
+        if: steps.probe.outputs.dirty == 'true' || inputs.rebuild_catalog == true || hashFiles('catalog/catalog.json') == ''
+        env:
+          MIRROR_WORKER_BASE_URL: ${{ vars.MIRROR_WORKER_BASE_URL }}
+          MIRROR_GITHUB_REPO: ${{ github.repository }}
+          CN_S3_ENDPOINT: ${{ vars.CN_S3_ENDPOINT }}
+          CN_S3_BUCKET: ${{ vars.CN_S3_BUCKET }}
+          CN_S3_ADDRESSING_STYLE: ${{ vars.CN_S3_ADDRESSING_STYLE || 'virtual-host' }}
         run: |
-          FILTER_ARGS=""
-          if [ -n "${{ github.event.inputs.filter_id }}" ]; then
-            FILTER_ARGS="--filter ${{ github.event.inputs.filter_id }}"
-          fi
-          node scripts/probe-upstream.mjs \
-            --config upstream-sources.json \
+          node scripts/build-catalog.mjs \
             --state state/manifest-state.json \
-            --out-dir staging/downloads \
-            $FILTER_ARGS > probe-result.json
-          cat probe-result.json
-          CHANGED=$(node --input-type=module -e 'import fs from "node:fs"; console.log(JSON.parse(fs.readFileSync("probe-result.json","utf8")).changedCount)')
-          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+            --out-dir catalog
 
       - name: Publish changed installers to GitHub Releases (Track 1)
         if: steps.probe.outputs.changed != '0'
@@ -104,7 +114,17 @@ jobs:
             }
 
             const files = items.map((it) => it.localPath);
-            if (!exists) {
+            if (items[0].id === "claude-code-runtime") {
+              // Never clobber an existing runtime. A retry completes a partial upload,
+              // and the next step reads every asset back before committing the catalog.
+              if (!exists) {
+                execFileSync("gh", ["release", "create", tag, "--latest=false", "--title", tag, "--notes", notes, ...files], { stdio: "inherit" });
+              } else {
+                const assets = JSON.parse(execFileSync("gh", ["release", "view", tag, "--json", "assets"])).assets;
+                const missing = items.filter(i => !assets.some(a => a.name === i.fileName));
+                if (missing.length) execFileSync("gh", ["release", "upload", tag, ...missing.map(i => i.localPath)], { stdio: "inherit" });
+              }
+            } else if (!exists) {
               execFileSync("gh", ["release", "create", tag, "--title", tag, "--notes", notes, ...files], {
                 stdio: "inherit",
               });
@@ -116,21 +136,12 @@ jobs:
           }
           EOF
 
-      - name: Build canonical catalog.json and SHA256SUMS.txt
-        if: steps.probe.outputs.changed != '0' || inputs.rebuild_catalog == true || hashFiles('catalog/catalog.json') == ''
-        env:
-          MIRROR_WORKER_BASE_URL: ${{ vars.MIRROR_WORKER_BASE_URL }}
-          MIRROR_GITHUB_REPO: ${{ github.repository }}
-          CN_S3_ENDPOINT: ${{ vars.CN_S3_ENDPOINT }}
-          CN_S3_BUCKET: ${{ vars.CN_S3_BUCKET }}
-          CN_S3_ADDRESSING_STYLE: ${{ vars.CN_S3_ADDRESSING_STYLE || 'virtual-host' }}
-        run: |
-          node scripts/build-catalog.mjs \
-            --state state/manifest-state.json \
-            --out-dir catalog
+      - name: Verify all new runtimes through GitHub with upstream blocked
+        if: steps.probe.outputs.changed != '0'
+        run: node scripts/verify-runtime.mjs --staged
 
       - name: Sync binaries & catalog to Cloudflare R2 (Track 2 - Phase 1, $0 egress)
-        if: (steps.probe.outputs.changed != '0' || inputs.rebuild_catalog == true) && vars.R2_ENDPOINT != '' && vars.R2_BUCKET != ''
+        if: (steps.probe.outputs.changed != '0' || inputs.rebuild_catalog == true) && inputs.filter_id != 'claude-code-runtime' && vars.R2_ENDPOINT != '' && vars.R2_BUCKET != ''
         env:
           S3_ENDPOINT: ${{ vars.R2_ENDPOINT }}
           S3_BUCKET: ${{ vars.R2_BUCKET }}
@@ -146,6 +157,7 @@ jobs:
 
           const result = JSON.parse(fs.readFileSync("probe-result.json", "utf8"));
           for (const item of result.changed) {
+            if (item.id === "claude-code-runtime") continue;
             execFileSync("node", [
               "scripts/sync-s3.mjs",
               "--file", item.localPath,
@@ -160,7 +172,7 @@ jobs:
           node scripts/sync-s3.mjs --file catalog/catalog.sha256 --key catalog.sha256 --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=60"
 
       - name: Sync binaries to China Mainland S3 / OSS / COS (Track 2 - Phase 2, optional)
-        if: steps.probe.outputs.changed != '0' && vars.CN_S3_ENDPOINT != '' && vars.CN_S3_BUCKET != ''
+        if: steps.probe.outputs.changed != '0' && inputs.filter_id != 'claude-code-runtime' && vars.CN_S3_ENDPOINT != '' && vars.CN_S3_BUCKET != ''
         env:
           S3_ENDPOINT: ${{ vars.CN_S3_ENDPOINT }}
           S3_BUCKET: ${{ vars.CN_S3_BUCKET }}
@@ -176,6 +188,7 @@ jobs:
 
           const result = JSON.parse(fs.readFileSync("probe-result.json", "utf8"));
           for (const item of result.changed) {
+            if (item.id === "claude-code-runtime") continue;
             execFileSync("node", [
               "scripts/sync-s3.mjs",
               "--file", item.localPath,
@@ -187,13 +200,16 @@ jobs:
           EOF
 
       - name: Commit updated manifest state and catalog
-        if: steps.probe.outputs.changed != '0' || inputs.rebuild_catalog == true || hashFiles('catalog/catalog.json') == ''
+        if: steps.probe.outputs.dirty == 'true' || inputs.rebuild_catalog == true || hashFiles('catalog/catalog.json') == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/manifest-state.json catalog/catalog.json catalog/SHA256SUMS.txt catalog/catalog.sha256
           if ! git diff --cached --quiet; then
             git commit -m "chore(mirror): sync catalog manifest"
-            git pull --rebase
             git push
           fi
+
+      - name: Report isolated probe failures
+        if: steps.probe.outputs.failed != '0'
+        run: exit 1
