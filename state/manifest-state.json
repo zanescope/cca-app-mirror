@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T17:25:19Z",
+  "updatedAt": "2026-12-22T22:18:00Z",
   "entries": {
     "codex-desktop:windows-x64": {
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1215.71434",
+      "version": "26.1218.42203",
       "installerKind": "native-installer",
       "sizeBytes": 781693486,
       "sha256": "c784cd8f3c195f21e593a54f6b918727a4b257af7b148655e08d5ada595d0bf4",
-      "fileName": "Codex-26.1215.71434-windows-x64.msix",
-      "objectKey": "codex-desktop/26.1215.71434/windows-x64/Codex-26.1215.71434-windows-x64.msix",
-      "releaseTag": "codex-desktop-26.1215.71434",
+      "fileName": "Codex-26.1218.42203-windows-x64.msix",
+      "objectKey": "codex-desktop/26.1218.42203/windows-x64/Codex-26.1218.42203-windows-x64.msix",
+      "releaseTag": "codex-desktop-26.1218.42203",
       "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix",
       "systemProductId": "9PLM9XGG6VKS",
-      "syncedAt": "2026-12-22T17:25:11Z"
+      "syncedAt": "2026-12-22T22:17:59Z"
     },
     "claude-desktop:windows-x64": {
       "id": "claude-desktop",

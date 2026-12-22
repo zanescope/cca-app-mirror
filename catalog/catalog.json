@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-22T17:25:19Z",
+  "publishedAt": "2026-12-22T22:18:00Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -415,7 +415,7 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1215.71434",
+      "version": "26.1218.42203",
       "installerKind": "native-installer",
       "sizeBytes": 781693486,
       "sha256": "c784cd8f3c195f21e593a54f6b918727a4b257af7b148655e08d5ada595d0bf4",
@@ -424,7 +424,7 @@
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1215.71434/Codex-26.1215.71434-windows-x64.msix"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1218.42203/Codex-26.1218.42203-windows-x64.msix"
         }
       ],
       "systemProductId": "9PLM9XGG6VKS"
