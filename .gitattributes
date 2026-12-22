@@ -1,0 +1,2 @@
+# catalog.sha256 covers exact bytes on all checkouts, including Windows.
+catalog/* text eol=lf

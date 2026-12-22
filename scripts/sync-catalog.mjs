@@ -91,7 +91,7 @@ export async function sync({ config, previousState, filterId, ...options }) {
     } catch (err) {
       if (filterId) throw err;
       failures.push(id);
-      console.error("::error::" + id + " retained its previous catalog: " + err.message);
+      options.onFailure?.(id, err);
     }
   }
   return { state, changed, skipped, failures };
@@ -103,6 +103,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const previousState = read(file);
   const { state, changed, skipped, failures } = await sync({
     config: read("upstream-sources.json"), previousState,
+    onFailure(id, err) { console.error("::error::" + id + " retained its previous catalog: " + err.message); },
     filterId: process.env.FILTER_ID, outDir: path.resolve("staging/downloads"),
   });
   const dirty = JSON.stringify(previousState.entries) !== JSON.stringify(state.entries);

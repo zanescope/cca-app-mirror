@@ -70,7 +70,7 @@ test("block official host, impostor hosts and redirect to official even after Gi
   }), /blocked/);
   await assert.rejects(runProbeCycle({config:{targets:[targets[0]]},outDir:dir,fetchImpl:async () => new Response("broken")}), /Size mismatch/);
 });
-test("no network, no changes for a bound desktop, missing platform repair and failed sync isolation", async () => {
+test("no network for a bound desktop, a missing platform triggers repair", async () => {
   const desktop = { id:"claude-desktop", sha256:"aa".repeat(32), runtimeForSha256:"aa".repeat(32), runtimeVersion:version, platform:"windows-x64" };
   const entries = { desktop };
   for (const row of rows) entries[[RUNTIME,version,row.platform].join(":")] = row;
@@ -80,6 +80,25 @@ test("no network, no changes for a bound desktop, missing platform repair and fa
   delete entries[[RUNTIME,version,"macos-x64"].join(":")];
   await assert.rejects(sync({...options, filterId:RUNTIME}), /unexpected download/);
   assert.deepEqual(Object.keys(entries).length, 6);
+});
+test("a failing unrelated app never blocks a valid desktop group or overwrites its previous records", async () => {
+  const entries = { "other:linux-x64": { version:"1" } };
+  const target = { id:"other",platform:"linux-x64",strategy:"unsupported" };
+  const desktop = { id:"claude-desktop",platform:"windows-x64",strategy:"direct-url",
+    version:"22.1.0", url:"https://downloads.claude.ai/example.exe", extension:".exe" };
+  const dir = fs.mkdtempSync(join(tmpdir(), "paired-"));
+  try {
+    for (const row of rows) entries[[RUNTIME,version,row.platform].join(":")] = row;
+    const result = await sync({config:{targets:[target,desktop]}, previousState:{entries}, outDir:dir,
+      fetchImpl:async () => new Response("installer fixture"), inspect:() => targets });
+    assert.deepEqual(result.failures,["other"]);
+    assert.equal(result.changed.length,1);
+    assert.equal(result.state.entries["claude-desktop:windows-x64"].runtimeVersion,version);
+    assert.deepEqual(result.state.entries["other:linux-x64"],{version:"1"});
+    assert.equal(entries["claude-desktop:windows-x64"],undefined);
+  } finally {
+    fs.rmSync(dir, {recursive:true, force:true});
+  }
 });
 test("keep last deb when only AppImage remains", async () => {
   const target = JSON.parse(fs.readFileSync("upstream-sources.json")).targets.find(t => t.keepIfFormatMissing);
