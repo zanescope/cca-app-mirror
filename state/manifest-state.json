@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T02:45:06Z",
+  "updatedAt": "2026-12-24T09:54:19Z",
   "entries": {
     "codex-desktop:windows-x64": {
       "id": "codex-desktop",
@@ -37,15 +37,15 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "2.43.0",
+      "version": "2.43.1",
       "installerKind": "native-installer",
-      "sizeBytes": 195979688,
-      "sha256": "828623bfa7abcf536e19dfc695cc586e05b50552138cc5b2c9ea1f2bc6f5c3b8",
-      "fileName": "Antigravity-2.43.0-windows-x64.exe",
-      "objectKey": "antigravity-desktop/2.43.0/windows-x64/Antigravity-2.43.0-windows-x64.exe",
-      "releaseTag": "antigravity-desktop-2.43.0",
-      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/windows-x64/Antigravity-x64.exe",
-      "syncedAt": "2026-12-23T02:45:04Z"
+      "sizeBytes": 196003072,
+      "sha256": "51fb9863b2837c00d2d2c636af2fa8d2ea643c8157fbbb4d0095cb8b27864210",
+      "fileName": "Antigravity-2.43.1-windows-x64.exe",
+      "objectKey": "antigravity-desktop/2.43.1/windows-x64/Antigravity-2.43.1-windows-x64.exe",
+      "releaseTag": "antigravity-desktop-2.43.1",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/windows-x64/Antigravity-x64.exe",
+      "syncedAt": "2026-12-24T09:54:17Z"
     },
     "codex-desktop:macos-arm64": {
       "id": "codex-desktop",
@@ -113,29 +113,29 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "2.43.0",
+      "version": "2.43.1",
       "installerKind": "native-installer",
-      "sizeBytes": 241389207,
-      "sha256": "33b55aaf061d48417f4c491896b35c0bdab1b53496ddb53a0382e7cef2433e09",
-      "fileName": "Antigravity-2.43.0-macos-arm64.zip",
-      "objectKey": "antigravity-desktop/2.43.0/macos-arm64/Antigravity-2.43.0-macos-arm64.zip",
-      "releaseTag": "antigravity-desktop-2.43.0",
-      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/darwin-arm/Antigravity.zip",
-      "syncedAt": "2026-12-23T02:45:05Z"
+      "sizeBytes": 241390574,
+      "sha256": "1b0b45291f70cfb827e4d2447ec88b44d49c52a9e0e20af9508ea2eda329e765",
+      "fileName": "Antigravity-2.43.1-macos-arm64.zip",
+      "objectKey": "antigravity-desktop/2.43.1/macos-arm64/Antigravity-2.43.1-macos-arm64.zip",
+      "releaseTag": "antigravity-desktop-2.43.1",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/darwin-arm/Antigravity.zip",
+      "syncedAt": "2026-12-24T09:54:18Z"
     },
     "antigravity-desktop:macos-x64": {
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "macos-x64",
-      "version": "2.43.0",
+      "version": "2.43.1",
       "installerKind": "native-installer",
-      "sizeBytes": 247151586,
-      "sha256": "8b40266b80019dc9c834a5a003d189a1deead60b46089e75365b607aaad46a5b",
-      "fileName": "Antigravity-2.43.0-macos-x64.zip",
-      "objectKey": "antigravity-desktop/2.43.0/macos-x64/Antigravity-2.43.0-macos-x64.zip",
-      "releaseTag": "antigravity-desktop-2.43.0",
-      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/darwin-x64/Antigravity.zip",
-      "syncedAt": "2026-12-23T02:45:06Z"
+      "sizeBytes": 247152886,
+      "sha256": "09cfb5c041b7015628fbd3bc078b5c9521d2fe6e186e6b71505367c138102f73",
+      "fileName": "Antigravity-2.43.1-macos-x64.zip",
+      "objectKey": "antigravity-desktop/2.43.1/macos-x64/Antigravity-2.43.1-macos-x64.zip",
+      "releaseTag": "antigravity-desktop-2.43.1",
+      "upstreamUrl": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/darwin-x64/Antigravity.zip",
+      "syncedAt": "2026-12-24T09:54:19Z"
     },
     "antigravity-desktop:linux-x64": {
       "id": "antigravity-desktop",

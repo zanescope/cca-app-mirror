@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-23T02:45:07Z",
+  "publishedAt": "2026-12-24T09:54:19Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -27,16 +27,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "2.43.0",
+      "version": "2.43.1",
       "installerKind": "native-installer",
-      "sizeBytes": 241389207,
-      "sha256": "33b55aaf061d48417f4c491896b35c0bdab1b53496ddb53a0382e7cef2433e09",
+      "sizeBytes": 241390574,
+      "sha256": "1b0b45291f70cfb827e4d2447ec88b44d49c52a9e0e20af9508ea2eda329e765",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.43.0/Antigravity-2.43.0-macos-arm64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.43.1/Antigravity-2.43.1-macos-arm64.zip"
         }
       ]
     },
@@ -44,16 +44,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "macos-x64",
-      "version": "2.43.0",
+      "version": "2.43.1",
       "installerKind": "native-installer",
-      "sizeBytes": 247151586,
-      "sha256": "8b40266b80019dc9c834a5a003d189a1deead60b46089e75365b607aaad46a5b",
+      "sizeBytes": 247152886,
+      "sha256": "09cfb5c041b7015628fbd3bc078b5c9521d2fe6e186e6b71505367c138102f73",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.43.0/Antigravity-2.43.0-macos-x64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.43.1/Antigravity-2.43.1-macos-x64.zip"
         }
       ]
     },
@@ -61,16 +61,16 @@
       "id": "antigravity-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "2.43.0",
+      "version": "2.43.1",
       "installerKind": "native-installer",
-      "sizeBytes": 195979688,
-      "sha256": "828623bfa7abcf536e19dfc695cc586e05b50552138cc5b2c9ea1f2bc6f5c3b8",
+      "sizeBytes": 196003072,
+      "sha256": "51fb9863b2837c00d2d2c636af2fa8d2ea643c8157fbbb4d0095cb8b27864210",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.43.0/Antigravity-2.43.0-windows-x64.exe"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/antigravity-desktop-2.43.1/Antigravity-2.43.1-windows-x64.exe"
         }
       ]
     },
