@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-28T08:46:09Z",
+  "publishedAt": "2026-12-28T19:48:46Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -650,16 +650,16 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "26.1218.51550",
+      "version": "26.1218.102019",
       "installerKind": "native-installer",
-      "sizeBytes": 746947955,
-      "sha256": "c8dac12ed4fc2bfb8cb8c4cffde6069229f1a1e70ec3d6f550afd621dc13299b",
+      "sizeBytes": 746945049,
+      "sha256": "83c14e62bf4930b4bdc5b4c9898b6d4db389dbd9c1c976a88b4837afef9372cd",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1218.51550/Codex-26.1218.51550-macos-arm64.zip"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1218.102019/Codex-26.1218.102019-macos-arm64.zip"
         }
       ]
     },
@@ -667,16 +667,16 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1218.51550",
+      "version": "26.1218.102019",
       "installerKind": "native-installer",
-      "sizeBytes": 781693486,
-      "sha256": "c784cd8f3c195f21e593a54f6b918727a4b257af7b148655e08d5ada595d0bf4",
+      "sizeBytes": 855231348,
+      "sha256": "d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912",
       "sources": [
         {
           "kind": "mirror",
           "regionHint": "global",
           "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1218.51550/Codex-26.1218.51550-windows-x64.msix"
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1218.102019/Codex-26.1218.102019-windows-x64.msix"
         }
       ],
       "systemProductId": "9PLM9XGG6VKS"
