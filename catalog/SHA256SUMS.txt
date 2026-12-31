@@ -1,9 +1,10 @@
 01b2e3996cbf6a8eff42b12b9ff101c4320ff335d49599953bf9ac25d0d659ca  claude-code-runtime/2.1.354/windows-arm64/Claude-Code-2.1.354-windows-arm64.zst
+03913da6cdc3268b7ba709ea79d6b08cfdeabf86d4c7234d06f4f359c35fc92c  claude-desktop/20.12914.0/macos-arm64/Claude-20.12914.0-macos-universal.dmg
+03913da6cdc3268b7ba709ea79d6b08cfdeabf86d4c7234d06f4f359c35fc92c  claude-desktop/20.12914.0/macos-x64/Claude-20.12914.0-macos-x64.dmg
 06b31a022bdd171be6f45e47456ef284a6f0219c697a7ca806373a8c97e5d3fa  claude-code-runtime/2.1.358/linux-arm64/Claude-Code-2.1.358-linux-arm64.zst
 081c14f6eb49fed54533bc2b1543a2094d8e9f721d8c05c825772101ae0b193a  claude-code-runtime/2.1.355/windows-arm64/Claude-Code-2.1.355-windows-arm64.zst
 09cfb5c041b7015628fbd3bc078b5c9521d2fe6e186e6b71505367c138102f73  antigravity-desktop/2.43.1/macos-x64/Antigravity-2.43.1-macos-x64.zip
 0c55b4b22dc71e21a9083c3850a413c9659d820ef7fd56dd3faaacd463317b3b  claude-code-runtime/2.1.354/linux-x64/Claude-Code-2.1.354-linux-x64.zst
-0c9cffaaa1a3d0f8e52b950351eeb9338f110a67ebf2a2dfedb017aed05a2b61  claude-desktop/20.10192.1/linux-x64/Claude-20.10192.1-linux-x64.deb
 1b0b45291f70cfb827e4d2447ec88b44d49c52a9e0e20af9508ea2eda329e765  antigravity-desktop/2.43.1/macos-arm64/Antigravity-2.43.1-macos-arm64.zip
 1f3b1201fc96e87f68cb2653db49673242c8b1035b24847db9e0db0354316a2b  claude-code-runtime/2.1.352/linux-arm64/Claude-Code-2.1.352-linux-arm64.zst
 25171ae025d220093d6970e600b1f37293d6a29f4fe45bc58587188679589fe6  claude-code-runtime/2.1.358/macos-x64/Claude-Code-2.1.358-macos-x64.zst
@@ -12,9 +13,9 @@
 30b9c0b19dc4a4854024b87e50fe206ac40378034c7a3ad314ca9ecabd76183b  claude-code-runtime/2.1.358/windows-x64/Claude-Code-2.1.358-windows-x64.zst
 3a052a0fad0ab96eb6e6447c5e5aaf40cd1b8b49e8af8a3ff3959257e4c60430  claude-code-runtime/2.1.355/windows-x64/Claude-Code-2.1.355-windows-x64.zst
 3c0bcad9fa80dc5c31343815bd265e524e1b0e1287d127e1da342611ee663047  claude-code-runtime/2.1.354/windows-x64/Claude-Code-2.1.354-windows-x64.zst
+43422c80d611bb8fa12d1c97259d80d1616a68e31f3cd290785e19385ed6d70d  claude-desktop/20.12914.0/windows-x64/Claude-20.12914.0-windows-x64.exe
 50232f6a54c999da4eb15d2753a6d2cfeb1422f18d9d3d254a0f1bc2cd4424d6  claude-code-runtime/2.1.355/macos-x64/Claude-Code-2.1.355-macos-x64.zst
 51fb9863b2837c00d2d2c636af2fa8d2ea643c8157fbbb4d0095cb8b27864210  antigravity-desktop/2.43.1/windows-x64/Antigravity-2.43.1-windows-x64.exe
-5c9afc1ed8cc10c408a4d74c08f9b3ceb5fb13972fdb9407063a077d1789f6c7  claude-desktop/20.10192.1/windows-x64/Claude-20.10192.1-windows-x64.exe
 5edfc5887702be4cb7896be314422926166aeff9ed65e49d45204c9a237e1f48  claude-code-runtime/2.1.352/windows-x64/Claude-Code-2.1.352-windows-x64.zst
 83c14e62bf4930b4bdc5b4c9898b6d4db389dbd9c1c976a88b4837afef9372cd  codex-desktop/26.1218.102019/macos-arm64/Codex-26.1218.102019-macos-arm64.zip
 95a32606169178802aeb6196df14ba3b79dab9ce77c7d10e7ca36f8dbe2ee869  claude-code-runtime/2.1.355/linux-arm64/Claude-Code-2.1.355-linux-arm64.zst
@@ -30,5 +31,4 @@ c888bfe3f0a73d6ed1c48607bd6bd78ba97fe46787bf3d01e041503b15ccb239  antigravity-de
 d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912  codex-desktop/26.1218.102019/windows-x64/Codex-26.1218.102019-windows-x64.msix
 e0e4c62c5d9c9ae6b8c66104ab3dedca89d8b702fddd21a219a44e4a57a18426  claude-code-runtime/2.1.355/linux-x64/Claude-Code-2.1.355-linux-x64.zst
 e9252094c5327342be74e1919fc117a1356b27fcfde7285e7babc87876f9048d  claude-code-runtime/2.1.354/macos-x64/Claude-Code-2.1.354-macos-x64.zst
-f2fcb11aa15379dc6f470998a32ec6eeaf8bc643d7e4f5587c3d02fcb9106299  claude-desktop/20.10192.1/macos-arm64/Claude-20.10192.1-macos-universal.dmg
-f2fcb11aa15379dc6f470998a32ec6eeaf8bc643d7e4f5587c3d02fcb9106299  claude-desktop/20.10192.1/macos-x64/Claude-20.10192.1-macos-x64.dmg
+eba23f1f2c15e93b358158a7f6a74507b865f77c7aabdd56d8d7aecab01f06ba  claude-desktop/20.12914.0/linux-x64/Claude-20.12914.0-linux-x64.deb
