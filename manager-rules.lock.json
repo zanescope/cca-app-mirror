@@ -1,0 +1,16 @@
+{
+  "repository": "zanescope/CCA-App-Manager",
+  "commit": "31f686c83a2d55d5937529d327d7dfbc96943272",
+  "rules": "f19f205085e4f24547bebea47760982edf2f6156e1e97dd32edf9b7dd27509ca",
+  "checksums": {
+    "scripts/lib/client-version.mjs": "b3882aa40970f94547fd690df6ef2b4fe3c016eb834d8d042bbd342b9c9c4f9a",
+    "scripts/lib/desktop-history.mjs": "920c74a8c0be0ce49c86279ccbe080173fecdb285839008e287681094823bcde",
+    "scripts/lib/catalog-entry.mjs": "9e9f993d1def51e1054d7d31ee7b994eae60a52f997210ce142df9c526a30778",
+    "scripts/lib/codex-msix.mjs": "d2039ceb35a4640b3b380455575cc1180da31bc63a041ea707bb2cb7926f120a",
+    "scripts/lib/sparkle.mjs": "fa17ba91436ca129a75cae5f4300f940de65a379be553985f4100306298fe923",
+    "scripts/lib/artifact.mjs": "3e84ffc2600f6efdfa1b6403edfd8f0cb2ed8d72f444ecd66819b8b15095d9c6",
+    "scripts/lib/upstream-http.mjs": "3cb527819cdbccbc57a89255c8eb6ffc61e1b877a5d3fcca1701b4a5112ff265",
+    "scripts/lib/manager-catalog.mjs": "d2ea55d88ceb3f5db028747484b1c43eb8de0f6737c47b1cb6f2f83dbcfc0fa4",
+    "tests/client_versions.json": "8f6fd91984a1f94ddfd70687d076b8b9def4a32ad797e4a5cb8c960597a77fca"
+  }
+}

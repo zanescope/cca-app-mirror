@@ -43,23 +43,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  rules:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verify-manager.yml
+    with:
+      fast: true
+
   sync:
+    needs: rules
     if: github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout mirror repository
         uses: actions/checkout@v6
-        with:
-          ref: main
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v6
         with:
           node-version: "22"
-
-      - name: Verify release policy and parsers
-        run: node --test tests/*.test.mjs
 
       - name: Probe installers and paired Claude Code runtimes
         id: probe
@@ -79,6 +83,7 @@ jobs:
           node scripts/build-catalog.mjs \
             --state state/manifest-state.json \
             --out-dir catalog
+          node scripts/verify-manager-catalog.mjs
 
       - name: Publish changed installers to GitHub Releases (Track 1)
         if: steps.probe.outputs.changed != '0'

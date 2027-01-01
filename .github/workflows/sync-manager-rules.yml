@@ -1,0 +1,45 @@
+name: Propose manager version rules
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions: {}
+
+concurrency:
+  group: manager-rules-pr
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    if: github.repository == 'zanescope/cca-app-mirror' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/checkout@v6
+        with:
+          repository: zanescope/CCA-App-Manager
+          ref: main
+          path: staging/manager
+          fetch-depth: 0
+          sparse-checkout: |
+            mirror-kit/scripts/lib
+            tests/fixtures
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Check for relevant changes and propose a reviewed pin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-manager-rules.mjs staging/manager

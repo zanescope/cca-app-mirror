@@ -1,0 +1,75 @@
+name: Verify manager and mirror
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      fast:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    name: Pinned sources and catalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      revision: ${{ steps.pin.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Verify local rule digests
+        id: pin
+        run: |
+          node scripts/manager-rules.mjs check
+          echo "sha=$(node scripts/manager-rules.mjs revision)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: zanescope/CCA-App-Manager
+          ref: ${{ steps.pin.outputs.sha }}
+          path: staging/manager
+          persist-credentials: false
+          sparse-checkout: |
+            mirror-kit/scripts/lib
+            tests/fixtures
+      - name: Compare to exact manager commit and rebuild the desktop catalog
+        run: |
+          node scripts/manager-rules.mjs check staging/manager
+          node scripts/verify-manager-catalog.mjs
+      - name: Test mirror parsers, release policy and drift rejection
+        run: node --test tests/*.test.mjs
+
+  manager:
+    name: Manager version decisions
+    needs: parity
+    if: inputs.fast != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: zanescope/CCA-App-Manager
+          ref: ${{ needs.parity.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Test upstream mirror kit
+        run: node --test scripts/test-mirror-kit.mjs
+      - name: Check installed copies, revisions, downgrades and version picker
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run test:effects -- tests/frontend/client-version-governance.test.ts tests/frontend/catalog-version-order.test.ts tests/frontend/catalog-versions.test.jsx tests/frontend/catalog-download.test.jsx

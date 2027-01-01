@@ -12,7 +12,7 @@
 
 ## 桌面版本与安装来源
 
-镜像按 [CCA-App-Manager 的版本规则](https://github.com/zanescope/CCA-App-Manager/tree/3503ae33f4e7bbb3cbab6a044c18a1caee61b470/mirror-kit) 生成 v1 清单。`version` 保留查找标签，`appVersion` 表示应用内部版本，`packageVersion` 表示安装包修订或构建号，`packageFormat` 标明格式。没有依据的字段省略。各平台按应用版本排序，同版保留最高包修订，按 SHA-256 去重，最多列出五个稳定版。历史记录只使用归档地址。
+镜像按 [manager-rules.lock.json](manager-rules.lock.json) 固定的 CCA-App-Manager 提交生成 v1 清单。`version` 保留查找标签，`appVersion` 表示应用内部版本，`packageVersion` 表示安装包修订或构建号，`packageFormat` 标明格式。没有依据的字段省略。各平台按应用版本排序，同版保留最高包修订，按 SHA-256 去重，最多列出五个稳定版。历史记录只使用归档地址。
 
 | Windows 安装方式 | 镜像记录 | 管理器比较对象 |
 | --- | --- | --- |
@@ -23,7 +23,17 @@
 
 Windows Codex 同步使用 Node.js 22 和 Python 3 标准库。先核对官方直链的包标识、架构、包版本、大小与 ETag，下载后只读检查实际包内容。历史附件的名称和 Release 标签可能来自较早的版本源，显示和判断以清单中的实测版本为准。更新检查无需预下载，安装前管理器仍会验证文件摘要、签名和实际版本。
 
-与管理器同步版本规则时，一并核对 `scripts/lib/client-version.mjs`、`desktop-history.mjs`、`catalog-entry.mjs` 和 `tests/client_versions.json`。运行 `node --test tests/*.test.mjs` 检查版本比较、清单生成和安装包读取。
+## 自动同步规则与双仓校验
+
+[Propose manager version rules](https://github.com/zanescope/cca-app-mirror/actions/workflows/sync-manager-rules.yml) 每六小时检查一次，也可以在 Actions 中选择 `main` 手动运行。它优先跟踪包含已锁定提交的管理器 `main`。合入主干前跟踪 `codex/review-0.1.0-7139`。两条分支均不包含固定提交时会停止，需人工检查分支历史。
+
+只有[监控的规则、比较样本或判断逻辑](scripts/manager-rules.mjs)变化才创建或更新 `automation/manager-rules` 分支上的一个 PR。允许同步七个共享模块、独立命名的管理器参考生成器、比较样本和锁文件。管理器的前端和 Rust 代码留在原仓库。机器人不批准、不合并 PR，不改动正式附件、清单或管理器版本。仓库需要允许 Actions 创建 PR，未使用个人访问令牌。
+
+[Verify manager and mirror](https://github.com/zanescope/cca-app-mirror/actions/workflows/verify-manager.yml) 对主分支和 PR 运行只读检查。工作流核对完整提交 SHA 和共享文件，用固定生成器从状态及历史重建桌面清单，再运行镜像测试、管理器镜像套件及前端版本用例。提议工作流也会在机器人分支上主动发起检查。审核时请确认检查对应最新提交。若 GitHub 另行要求批准运行 PR 工作流，可在检查变更后批准测试。
+
+正式同步在下载前核对固定来源及已有清单，生成新清单后、上传前再次核对桌面记录顺序、版本字段、下载源和摘要。失败时保留原清单。管理器来源仓库有新提交时，现有镜像继续使用上次合入的规则，直至新 PR 通过并合并。
+
+本地可执行 `node scripts/manager-rules.mjs check`、`node scripts/verify-manager-catalog.mjs` 和 `node --test tests/*.test.mjs`。若有处于锁定提交的管理器检出目录，向 `check` 追加该路径可同时核对上游文件。
 
 ## Claude Code 桌面运行组件
 
