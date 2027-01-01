@@ -1,25 +1,26 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T12:33:35Z",
+  "updatedAt": "2027-01-01T12:57:38Z",
   "entries": {
     "codex-desktop:windows-x64": {
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "windows-x64",
-      "version": "26.1218.51550",
+      "version": "26.1218.102019",
       "installerKind": "native-installer",
-      "sizeBytes": 855231348,
-      "sha256": "d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912",
-      "fileName": "Codex-26.1218.102019-windows-x64.msix",
-      "objectKey": "codex-desktop/26.1218.102019/windows-x64/Codex-26.1218.102019-windows-x64.msix",
+      "sizeBytes": 855219759,
+      "sha256": "616b57398349bc3585363302bf6033517cb80a796fa4b2ee545b9415c12f2fd4",
+      "appVersion": "26.1218.102019",
+      "packageVersion": "26.1218.14179.0",
+      "packageFormat": "msix",
+      "inspectedSha256": "616b57398349bc3585363302bf6033517cb80a796fa4b2ee545b9415c12f2fd4",
+      "etag": "\"0x8DF653DF71B933A\"",
+      "fileName": "Codex-26.1218.102019-windows-x64-pkg-26.1218.14179.0.msix",
+      "objectKey": "codex-desktop/26.1218.102019/windows-x64/Codex-26.1218.102019-windows-x64-pkg-26.1218.14179.0.msix",
       "releaseTag": "codex-desktop-26.1218.102019",
       "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix",
       "systemProductId": "9PLM9XGG6VKS",
-      "syncedAt": "2026-12-28T19:48:43Z",
-      "appVersion": "26.1218.51550",
-      "packageVersion": "26.1218.6710.0",
-      "packageFormat": "msix",
-      "inspectedSha256": "d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912"
+      "syncedAt": "2027-01-01T12:57:37Z"
     },
     "claude-desktop:windows-x64": {
       "id": "claude-desktop",
@@ -594,6 +595,24 @@
         "id": "codex-desktop",
         "kind": "desktop",
         "platform": "windows-x64",
+        "version": "26.1218.51550",
+        "installerKind": "native-installer",
+        "sizeBytes": 855231348,
+        "sha256": "d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912",
+        "fileName": "Codex-26.1218.102019-windows-x64.msix",
+        "objectKey": "codex-desktop/26.1218.102019/windows-x64/Codex-26.1218.102019-windows-x64.msix",
+        "releaseTag": "codex-desktop-26.1218.102019",
+        "systemProductId": "9PLM9XGG6VKS",
+        "syncedAt": "2026-12-28T19:48:43Z",
+        "appVersion": "26.1218.51550",
+        "packageVersion": "26.1218.6710.0",
+        "packageFormat": "msix",
+        "inspectedSha256": "d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912"
+      },
+      {
+        "id": "codex-desktop",
+        "kind": "desktop",
+        "platform": "windows-x64",
         "version": "26.1215.22330",
         "installerKind": "native-installer",
         "sizeBytes": 781693486,
@@ -640,23 +659,6 @@
         "packageVersion": "26.1209.4107.0",
         "packageFormat": "msix",
         "inspectedSha256": "1aa8ffb21f9fe42cacc6070af23359938aa4dab2279f2e13c923f5caa6850127"
-      },
-      {
-        "id": "codex-desktop",
-        "kind": "desktop",
-        "platform": "windows-x64",
-        "version": "26.1209.22210",
-        "installerKind": "native-installer",
-        "sizeBytes": 773568003,
-        "sha256": "603e38dad5e1e50c7e206045291f786048849a28ceafc03bef57382ff04f9ef2",
-        "fileName": "Codex-26.1209.32027-windows-x64.msix",
-        "objectKey": "codex-desktop/26.1209.32027/windows-x64/Codex-26.1209.32027-windows-x64.msix",
-        "releaseTag": "codex-desktop-26.1209.32027",
-        "systemProductId": "9PLM9XGG6VKS",
-        "appVersion": "26.1209.22210",
-        "packageVersion": "26.1209.2770.0",
-        "packageFormat": "msix",
-        "inspectedSha256": "603e38dad5e1e50c7e206045291f786048849a28ceafc03bef57382ff04f9ef2"
       }
     ]
   }
