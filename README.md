@@ -31,7 +31,9 @@ Windows Codex 同步使用 Node.js 22 和 Python 3 标准库。先核对官方�
 
 [Verify manager and mirror](https://github.com/zanescope/cca-app-mirror/actions/workflows/verify-manager.yml) 对主分支和 PR 运行只读检查。工作流核对完整提交 SHA 和共享文件，用固定生成器从状态及历史重建桌面清单，再运行镜像测试、管理器镜像套件及前端版本用例。提议工作流也会在机器人分支上主动发起检查。审核时请确认检查对应最新提交。若 GitHub 另行要求批准运行 PR 工作流，可在检查变更后批准测试。
 
-正式同步在下载前核对固定来源及已有清单，生成新清单后、上传前再次核对桌面记录顺序、版本字段、下载源和摘要。失败时保留原清单。管理器来源仓库有新提交时，现有镜像继续使用上次合入的规则，直至新 PR 通过并合并。
+正式同步在下载前执行完整双仓校验，包括管理器的版本判断测试。生成新清单后、上传前再次核对桌面记录顺序、版本字段、下载源和摘要。失败时保留原清单。管理器来源仓库有新提交时，现有镜像继续使用上次合入的规则，直至新 PR 通过并合并。
+
+在 Actions 的 Sync Official Installers Mirror 选择 `main` 并勾选 `verify_only`，即可在临时检出目录验证清单重建和完整双仓测试。此模式跳过安装包探测、Release 上传和仓库写入。
 
 本地可执行 `node scripts/manager-rules.mjs check`、`node scripts/verify-manager-catalog.mjs` 和 `node --test tests/*.test.mjs`。若有处于锁定提交的管理器检出目录，向 `check` 追加该路径可同时核对上游文件。
 

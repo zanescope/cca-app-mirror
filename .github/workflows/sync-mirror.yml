@@ -31,12 +31,17 @@ on:
         type: boolean
         required: false
         default: false
+      verify_only:
+        description: "Only verify the pinned manager and mirror (no installer probe, release or push)"
+        type: boolean
+        required: false
+        default: false
   schedule:
     # Fallback schedule; for exact 15/30-min cadence deploy `worker/github-dispatcher.mjs`
     - cron: "*/30 * * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-mirror
@@ -48,12 +53,12 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/verify-manager.yml
-    with:
-      fast: true
 
   sync:
     needs: rules
-    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && inputs.verify_only != true
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
