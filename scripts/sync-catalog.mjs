@@ -106,7 +106,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     onFailure(id, err) { console.error("::error::" + id + " retained its previous catalog: " + err.message); },
     filterId: process.env.FILTER_ID, outDir: path.resolve("staging/downloads"),
   });
-  const dirty = JSON.stringify(previousState.entries) !== JSON.stringify(state.entries);
+  const dirty = JSON.stringify(previousState.entries) !== JSON.stringify(state.entries)
+    || JSON.stringify(previousState.history ?? {}) !== JSON.stringify(state.history ?? {});
   if (dirty) fs.writeFileSync(file, JSON.stringify(state, null, 2) + "\n");
   fs.writeFileSync("probe-result.json", JSON.stringify({ changed, failures }));
   for (const item of skipped) console.error("Skipped", item);

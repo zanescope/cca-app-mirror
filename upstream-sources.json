@@ -1,5 +1,6 @@
 {
   "maxInstallerBytes": 1073741824,
+  "desktopVersionLimit": 5,
   "targets": [
     {
       "id": "codex-desktop",
@@ -7,10 +8,8 @@
       "platform": "windows-x64",
       "installerKind": "native-installer",
       "enabled": true,
-      "strategy": "json-feed",
-      "feedUrl": "https://persistent.oaistatic.com/codex-app-prod/windows-store-update.json",
-      "versionPath": "releaseVersion",
-      "staticUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix",
+      "strategy": "codex-msix",
+      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix",
       "systemProductId": "9PLM9XGG6VKS",
       "fileNameTemplate": "Codex-{version}-windows-x64.msix",
       "extension": ".msix"

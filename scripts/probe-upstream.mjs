@@ -5,9 +5,10 @@
 // Supported probe strategies (configured per target in `upstream-sources.json`):
 //   1. "http-redirect"       - follows official HTTPS redirect(s) (e.g., Claude Desktop latest/redirect)
 //   2. "sparkle-appcast"     - parses official Sparkle XML appcast (e.g., Codex Desktop macOS DMG)
-//   3. "json-feed"           - reads official JSON release feed via dot-path selectors (e.g., Codex Windows)
+//   3. "json-feed"           - reads official JSON release feed via dot-path selectors
 //   4. "electron-updater-yml"- parses official electron-updater YAML manifest (e.g., Antigravity Desktop)
 //   5. "direct-url"          - fetches an explicit pinned official HTTPS installer URL (e.g., MSIX drop)
+//   6. "codex-msix"          - reads the application and package identities from the offline MSIX
 //
 // Usage:
 //   node mirror-kit/scripts/probe-upstream.mjs \
@@ -27,6 +28,11 @@ import { pathToFileURL } from "node:url";
 
 import { parseSparkleAppcast } from "./lib/sparkle.mjs";
 import { sanitizeObjectKey } from "./lib/catalog.mjs";
+import { checkCodexMsixDownload, resolveCodexMsix } from "./lib/codex-msix.mjs";
+import { checkInspection, inspectCodexMsix } from "./lib/desktop-archive.mjs";
+import { compareVersions, isStableVersion } from "./lib/client-version.mjs";
+import { archiveEntry, DESKTOP_LIMIT, stableHistory } from "./lib/desktop-history.mjs";
+import { packageMetadata } from "./lib/catalog-entry.mjs";
 
 const MAX_METADATA_BYTES = 2 * 1024 * 1024;
 const MAX_REDIRECT_HOPS = 6;
@@ -181,6 +187,9 @@ async function fetchBoundedText(urlStr, { fetchImpl = globalThis.fetch, allowLoc
 
 export async function resolveUpstreamCandidate(target, { fetchImpl = globalThis.fetch, allowLocalTest = false } = {}) {
   const strategy = target.strategy;
+  if (strategy === "codex-msix") {
+    return resolveCodexMsix(target, fetchImpl, url => fetchBoundedText(url, { fetchImpl, allowLocalTest }));
+  }
 
   if (strategy === "http-redirect") {
     let current = validateUpstreamUrl(target.probeUrl, { allowLocalTest }).toString();
@@ -245,6 +254,8 @@ export async function resolveUpstreamCandidate(target, { fetchImpl = globalThis.
     return {
       url: validUrl,
       version: newest.version,
+      ...(newest.shortVersion && { appVersion: newest.version }),
+      ...(isStableVersion(newest.buildVersion) && { packageVersion: newest.buildVersion.trim() }),
       expectedSizeBytes: newest.length,
       expectedSha256: null,
       etag: newest.edSignature || null,
@@ -292,6 +303,7 @@ export async function resolveUpstreamCandidate(target, { fetchImpl = globalThis.
     return {
       url: validUrl,
       version: parsed.version,
+      ...(target.kind === "desktop" && { appVersion: parsed.version }),
       expectedSizeBytes: Number.isSafeInteger(chosen.size) && chosen.size > 0 ? chosen.size : null,
       expectedSha256: null,
       expectedSha512: chosen.sha512 ? String(chosen.sha512).trim() : null,
@@ -321,16 +333,25 @@ export async function resolveUpstreamCandidate(target, { fetchImpl = globalThis.
 export async function downloadAndHashFile(
   urlStr,
   destPath,
-  { fetchImpl = globalThis.fetch, allowLocalTest = false, maxBytes = DEFAULT_MAX_INSTALLER_BYTES } = {},
+  { fetchImpl = globalThis.fetch, allowLocalTest = false, maxBytes = DEFAULT_MAX_INSTALLER_BYTES, msix } = {},
 ) {
   let current = validateUpstreamUrl(urlStr, { allowLocalTest }).toString();
   let resp = null;
   for (let hop = 0; hop <= MAX_REDIRECT_HOPS; hop += 1) {
     const candidate = await fetchImpl(current, {
       method: "GET",
-      redirect: "manual",
-      headers: { "User-Agent": "cca-mirror-prober/1.0", "Accept-Encoding": "identity" },
+      redirect: msix ? "error" : "manual",
+      headers: { "User-Agent": "cca-mirror-prober/1.0", "Accept-Encoding": "identity",
+        ...(msix && { "If-Match": msix.etag }) },
     });
+    if (msix) {
+      try {
+        checkCodexMsixDownload(candidate, msix);
+      } catch (err) {
+        await candidate.body?.cancel();
+        throw err;
+      }
+    }
     if (candidate.status >= 300 && candidate.status < 400) {
       await candidate.body?.cancel();
       const location = candidate.headers.get("location");
@@ -409,6 +430,9 @@ export async function runProbeCycle({
   allowLocalTest = false,
 }) {
   const nextEntries = { ...(previousState?.entries || {}) };
+  const history = { ...previousState?.history };
+  const limit = config.desktopVersionLimit ?? DESKTOP_LIMIT;
+  if (!Number.isInteger(limit) || limit < 1 || limit > DESKTOP_LIMIT) throw new Error("Invalid desktopVersionLimit");
   const changed = [];
   const unchanged = [];
   const skipped = [];
@@ -433,9 +457,25 @@ export async function runProbeCycle({
       continue;
     }
 
-    const alreadySynced =
+    const desktop = target.kind === "desktop";
+    const snapshots = desktop ? [prev, ...(history[slotKey] ?? [])].filter(Boolean) : [];
+    if (desktop && !isStableVersion(candidate.version)) {
+      skipped.push({ slotKey, reason: "not-stable" });
+      continue;
+    }
+    if (candidate.msix && prev) {
+      checkInspection(prev);
+      const order = compareVersions(candidate.msix.packageVersion, prev.packageVersion);
+      if (order < 0 || (order === 0 && prev.etag === candidate.msix.etag && prev.sizeBytes === candidate.expectedSizeBytes)) {
+        unchanged.push({ slotKey, version: prev.version, sha256: prev.sha256 });
+        continue;
+      }
+    }
+
+    const alreadySynced = !candidate.msix &&
       prev &&
       prev.version === candidate.version &&
+      (!candidate.packageVersion || !prev.packageVersion || prev.packageVersion === candidate.packageVersion) &&
       prev.upstreamUrl === candidate.url &&
       (!candidate.expectedSizeBytes || prev.sizeBytes === candidate.expectedSizeBytes) &&
       (!candidate.expectedSha256 || prev.sha256 === candidate.expectedSha256);
@@ -445,7 +485,7 @@ export async function runProbeCycle({
       continue;
     }
 
-    const { fileName, objectKey, releaseTag } = buildCanonicalArtifactNames(target, candidate.version, candidate.url);
+    let { fileName, objectKey, releaseTag } = buildCanonicalArtifactNames(target, candidate.version, candidate.url);
     if (dryRun) {
       changed.push({
         slotKey,
@@ -461,10 +501,11 @@ export async function runProbeCycle({
       continue;
     }
 
-    const localPath = path.join(outDir, ...objectKey.split("/"));
+    let localPath = path.join(outDir, ...objectKey.split("/"));
     const downloaded = await downloadAndHashFile(candidate.url, localPath, {
       fetchImpl,
       allowLocalTest,
+      msix: candidate.msix,
       maxBytes: Math.min(candidate.expectedSizeBytes || Infinity, config.maxInstallerBytes || DEFAULT_MAX_INSTALLER_BYTES),
     });
     if (candidate.expectedSizeBytes && downloaded.sizeBytes !== candidate.expectedSizeBytes) {
@@ -483,6 +524,34 @@ export async function runProbeCycle({
       );
     }
 
+    if (candidate.msix) {
+      const inspected = inspectCodexMsix(localPath, target.platform);
+      if (inspected.packageVersion !== candidate.msix.packageVersion) {
+        throw new Error("Codex AppxManifest and CDN package version disagree");
+      }
+      // A rolling feed or an attachment name cannot identify the Electron payload.
+      Object.assign(candidate, inspected, { version: inspected.appVersion });
+      if (prev && compareVersions(candidate.appVersion, prev.appVersion) < 0) {
+        throw new Error("Refusing Codex application rollback");
+      }
+      if (prev && candidate.packageVersion === prev.packageVersion) {
+        if (prev.sha256 !== downloaded.sha256 || prev.appVersion !== candidate.appVersion) {
+          throw new Error("Codex MSIX changed under a published package identity");
+        }
+        nextEntries[slotKey] = { ...prev, etag: candidate.msix.etag };
+        unchanged.push({ slotKey, version: prev.version, sha256: prev.sha256 });
+        continue;
+      }
+    }
+    if (candidate.appVersion && candidate.packageVersion && candidate.version !== candidate.packageVersion) {
+      const revision = { ...target, fileNameTemplate: target.fileNameTemplate.replace(/(?=\.[^.]+$|$)/,
+        "-pkg-" + candidate.packageVersion.replace(/[^A-Za-z0-9._-]/g, "-")) };
+      ({ fileName, objectKey, releaseTag } = buildCanonicalArtifactNames(revision, candidate.version, candidate.url));
+      const finalPath = path.join(outDir, ...objectKey.split("/"));
+      fs.mkdirSync(path.dirname(finalPath), { recursive: true });
+      fs.renameSync(localPath, finalPath);
+      localPath = finalPath;
+    }
     const stateRecord = {
       id: target.id,
       kind: target.kind,
@@ -491,6 +560,8 @@ export async function runProbeCycle({
       installerKind: target.installerKind,
       sizeBytes: downloaded.sizeBytes,
       sha256: downloaded.sha256,
+      ...packageMetadata({ ...target, ...candidate, fileName, objectKey }),
+      ...(candidate.msix && { inspectedSha256: downloaded.sha256, etag: candidate.msix.etag }),
       fileName,
       objectKey,
       releaseTag,
@@ -501,7 +572,20 @@ export async function runProbeCycle({
       ...(target.binaryName ? { binaryName: target.binaryName } : {}),
       syncedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
     };
-    nextEntries[slotKey] = stateRecord;
+    if (desktop) {
+      checkInspection(stateRecord);
+      if (snapshots.some(item => item.sha256 === stateRecord.sha256)) {
+        skipped.push({ slotKey, reason: "already-archived" });
+        continue;
+      }
+      const ranked = stableHistory([stateRecord, ...snapshots], limit);
+      if (!ranked.includes(stateRecord)) {
+        skipped.push({ slotKey, reason: "outside-version-window" });
+        continue;
+      }
+      nextEntries[slotKey] = ranked[0];
+      if (snapshots.length) history[slotKey] = ranked.slice(1).map(archiveEntry);
+    } else nextEntries[slotKey] = stateRecord;
     changed.push({ slotKey, ...stateRecord, localPath });
   }
 
@@ -510,6 +594,7 @@ export async function runProbeCycle({
       schemaVersion: 1,
       updatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
       entries: nextEntries,
+      history,
     },
     changed,
     unchanged,

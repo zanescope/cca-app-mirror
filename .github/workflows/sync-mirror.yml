@@ -88,6 +88,7 @@ jobs:
           node --input-type=module - <<'EOF'
           import fs from "node:fs";
           import { execFileSync } from "node:child_process";
+          import { pendingReleaseFiles } from "./scripts/lib/artifact.mjs";
 
           const result = JSON.parse(fs.readFileSync("probe-result.json", "utf8"));
           const byTag = new Map();
@@ -129,9 +130,13 @@ jobs:
                 stdio: "inherit",
               });
             } else {
-              execFileSync("gh", ["release", "upload", tag, "--clobber", ...files], {
-                stdio: "inherit",
+              const response = await fetch("https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY +
+                "/releases/tags/" + encodeURIComponent(tag), {
+                headers: { Authorization: "Bearer " + process.env.GH_TOKEN }, redirect: "error",
               });
+              if (!response.ok) throw new Error("Could not check existing assets for " + tag);
+              const pending = pendingReleaseFiles(items, (await response.json()).assets);
+              if (pending.length) execFileSync("gh", ["release", "upload", tag, ...pending], { stdio: "inherit" });
             }
           }
           EOF
@@ -141,7 +146,7 @@ jobs:
         run: node scripts/verify-runtime.mjs --staged
 
       - name: Sync binaries & catalog to Cloudflare R2 (Track 2 - Phase 1, $0 egress)
-        if: (steps.probe.outputs.changed != '0' || inputs.rebuild_catalog == true) && inputs.filter_id != 'claude-code-runtime' && vars.R2_ENDPOINT != '' && vars.R2_BUCKET != ''
+        if: (steps.probe.outputs.dirty == 'true' || inputs.rebuild_catalog == true) && inputs.filter_id != 'claude-code-runtime' && vars.R2_ENDPOINT != '' && vars.R2_BUCKET != ''
         env:
           S3_ENDPOINT: ${{ vars.R2_ENDPOINT }}
           S3_BUCKET: ${{ vars.R2_BUCKET }}

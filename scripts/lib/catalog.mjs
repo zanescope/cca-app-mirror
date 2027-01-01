@@ -5,22 +5,20 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import crypto from "node:crypto";
-import { platforms, RUNTIME, verifyRelease } from "./claude-release.mjs";
+import { RUNTIME, verifyRelease } from "./claude-release.mjs";
+import { checkInspection } from "./desktop-archive.mjs";
+import { archiveEntry, DESKTOP_LIMIT, slotOf, stableHistory } from "./desktop-history.mjs";
+import { validateUpstreamUrl } from "./upstream-http.mjs";
 
-export const ALLOWED_APP_KINDS = new Set(["desktop", "cli"]);
-export const ALLOWED_INSTALLER_KINDS = new Set(["portable-zip", "native-installer", "cli-binary"]);
-export const ALLOWED_PLATFORMS = new Set(platforms);
-export const SHA256_RE = /^[0-9a-fA-F]{64}$/;
+import { ALLOWED_APP_KINDS, ALLOWED_INSTALLER_KINDS, ALLOWED_PLATFORMS, SHA256_RE, catalogEntry, catalogSource, addReleaseHosts } from "./catalog-entry.mjs";
+export { ALLOWED_APP_KINDS, ALLOWED_INSTALLER_KINDS, ALLOWED_PLATFORMS, SHA256_RE, catalogEntry, catalogSource };
 
 export function normalizeBaseUrl(rawUrl) {
   const trimmed = String(rawUrl || "").trim();
   if (!trimmed) return null;
-  const parsed = new URL(trimmed);
-  if (parsed.protocol !== "https:") {
-    throw new Error(`Mirror base URL must use https://: ${trimmed}`);
-  }
-  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
-    throw new Error(`Mirror base URL must not include credentials, query, or fragment: ${trimmed}`);
+  const parsed = validateUpstreamUrl(trimmed);
+  if (parsed.search || trimmed.includes("#")) {
+    throw new Error("Mirror base URL must not include query or fragment.");
   }
   return parsed.toString().replace(/\/+$/, "");
 }
@@ -45,11 +43,13 @@ export function extractHost(rawUrl) {
 
 export function computeCnS3RedirectHost({ cnS3Endpoint, cnS3Bucket, cnS3AddressingStyle = "virtual-host" }) {
   if (!cnS3Endpoint || !cnS3Bucket) return null;
-  const parsed = new URL(String(cnS3Endpoint).trim());
-  if (parsed.protocol !== "https:") {
-    throw new Error(`CN S3 endpoint must use https://: ${cnS3Endpoint}`);
-  }
+  const parsed = validateUpstreamUrl(cnS3Endpoint);
   const bucket = String(cnS3Bucket).trim();
+  if (!["path", "virtual-host"].includes(cnS3AddressingStyle) ||
+      !/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(bucket) || bucket.includes("..") ||
+      parsed.search || parsed.port || parsed.hostname.includes(":")) {
+    throw new Error("Invalid CN S3 redirect configuration.");
+  }
   return cnS3AddressingStyle === "path" ? parsed.hostname.toLowerCase() : `${bucket}.${parsed.hostname.toLowerCase()}`;
 }
 
@@ -59,6 +59,7 @@ export function computeCnS3RedirectHost({ cnS3Endpoint, cnS3Bucket, cnS3Addressi
  */
 export function buildCatalogArtifacts({
   entries,
+  history = {},
   workerBaseUrl = "",
   githubRepo = "",
   gitcodeRepo = "",
@@ -85,7 +86,12 @@ export function buildCatalogArtifacts({
   const redirectHosts = new Set();
   for (const h of extraAllowedRedirectHosts) {
     const trimmed = String(h || "").trim().toLowerCase();
-    if (trimmed) redirectHosts.add(trimmed);
+    if (!trimmed) continue;
+    if (!/^[a-z0-9.-]+$/.test(trimmed) || trimmed.includes("..") ||
+        validateUpstreamUrl("https://" + trimmed).hostname !== trimmed) {
+      throw new Error("Expected an exact public redirect host");
+    }
+    redirectHosts.add(trimmed);
   }
   const cnRedirectHost = computeCnS3RedirectHost({
     cnS3Endpoint,
@@ -99,64 +105,59 @@ export function buildCatalogArtifacts({
   const seenSlots = new Set();
   const apps = [];
   const checksumRows = [];
-
-  for (const raw of entries) {
-    const id = String(raw.id || "").trim();
-    const version = String(raw.version || "").trim();
-    const kind = String(raw.kind || "").trim();
-    const platform = String(raw.platform || "").trim();
-    const installerKind = String(raw.installerKind || "").trim();
-    const sizeBytes = Number(raw.sizeBytes);
-    const sha256 = String(raw.sha256 || "").trim().toLowerCase();
+  const records = [];
+  const slots = new Map();
+  const desktopHistory = [];
+  for (const item of entries) {
+    if (item.kind !== "desktop") {
+      records.push(item);
+      continue;
+    }
+    const key = slotOf(item);
+    if (!slots.has(key)) slots.set(key, []);
+    slots.get(key).push(item);
+  }
+  for (const [key, active] of slots) {
+    const { id, platform } = active[0];
+    const available = (history[key] ?? []).filter(archive => {
+      if (archive.id !== id || archive.platform !== platform || archive.kind !== "desktop") {
+        throw new Error("Unexpected history entry for " + key);
+      }
+      return (cleanWorkerBase && archive.objectKey) || ((cleanGithubRepo || cleanGitcodeRepo) && archive.fileName);
+    });
+    const stable = stableHistory([...active, ...available.map(archiveEntry)]);
+    if (!stable.length) throw new Error("No stable desktop release for " + key);
+    if (stable.length < DESKTOP_LIMIT) {
+      desktopHistory.push({
+        id, platform, available: stable.length, limit: DESKTOP_LIMIT,
+        note: "此平台当前可用的不同稳定版本不足五个，已列出全部可用版本。",
+      });
+    }
+    records.push(...stable);
+  }
+  for (const raw of records) {
+    const appEntry = catalogEntry({ ...raw, sizeBytes: Number(raw.sizeBytes) }, seenSlots);
+    const { id, version, platform, sha256, sources } = appEntry;
+    checkInspection(raw);
+    const runtime = id === RUNTIME;
+    if (runtime) {
+      const match = verifyRelease(raw.claudeCodeRelease).find(t => t.platform === platform);
+      if (!match || match.version !== version || match.kind !== appEntry.kind ||
+          match.installerKind !== appEntry.installerKind || match.sizeBytes !== appEntry.sizeBytes ||
+          match.sha256 !== sha256) throw new Error("Unsigned runtime metadata: " + platform);
+    }
     const fileName = String(raw.fileName || "").trim();
     const objectKey = raw.objectKey ? sanitizeObjectKey(raw.objectKey) : null;
     const releaseTag = String(raw.releaseTag || `${id}-${version}`).trim();
 
-    if (!id || !version) throw new Error("Artifact entry missing id or version.");
-    if (!ALLOWED_APP_KINDS.has(kind)) throw new Error(`Invalid app kind for ${id}: ${kind}`);
-    if (!ALLOWED_PLATFORMS.has(platform)) throw new Error(`Unsupported platform for ${id}: ${platform}`);
-    if (!ALLOWED_INSTALLER_KINDS.has(installerKind)) {
-      throw new Error(`Invalid installerKind for ${id}: ${installerKind}`);
-    }
-    if (!Number.isSafeInteger(sizeBytes) || sizeBytes <= 0) {
-      throw new Error(`Invalid sizeBytes for ${id}: ${raw.sizeBytes}`);
-    }
-    if (!SHA256_RE.test(sha256)) {
-      throw new Error(`Invalid 64-hex sha256 for ${id}: ${raw.sha256}`);
-    }
-    const slotKey = `${id}:${version}:${platform}`;
-    if (seenSlots.has(slotKey)) {
-      throw new Error(`Duplicate catalog slot: ${slotKey}`);
-    }
-    seenSlots.add(slotKey);
-
-    const sources = [];
     let nextPriority = 1;
 
     // Explicit custom sources provided directly on the entry take priority if caller specifies them
-    const runtime = id === RUNTIME;
     if (!runtime && Array.isArray(raw.sources) && raw.sources.length > 0) {
-      for (const src of raw.sources) {
-        const parsed = new URL(String(src.url || "").trim());
-        if (parsed.protocol !== "https:") {
-          throw new Error(`Source URL for ${id} must use https://: ${src.url}`);
-        }
-        const entrySrc = {
-          kind: String(src.kind || "mirror").trim() || "mirror",
-          priority: Number.isInteger(src.priority) ? src.priority : nextPriority++,
-          url: parsed.toString(),
-        };
-        if (src.regionHint) entrySrc.regionHint = String(src.regionHint).trim();
-        sources.push(entrySrc);
-        const hostLower = parsed.hostname.toLowerCase();
-        if (hostLower === "github.com") {
-          redirectHosts.add("objects.githubusercontent.com");
-          redirectHosts.add("release-assets.githubusercontent.com");
-        } else if (hostLower === "gitcode.com" || hostLower === "api.gitcode.com") {
-          redirectHosts.add("api.gitcode.com");
-          redirectHosts.add("gitcode.com");
-          redirectHosts.add("file-cdn.gitcode.com");
-        }
+      for (const [index, src] of raw.sources.entries()) {
+        const source = catalogSource(src, index, "mirror", id, redirectHosts);
+        validateUpstreamUrl(source.url);
+        sources.push(source);
       }
     } else {
       // Track 2: Self-hosted Cloudflare Worker geo-routed mirror (CN -> OSS/COS 302, global -> R2)
@@ -176,9 +177,7 @@ export function buildCatalogArtifacts({
           priority: nextPriority++,
           url: `https://api.gitcode.com/api/v5/repos/${cleanGitcodeRepo}/releases/${encodeURIComponent(releaseTag)}/attach_files/${encodeURIComponent(fileName)}/download`,
         });
-        redirectHosts.add("api.gitcode.com");
-        redirectHosts.add("gitcode.com");
-        redirectHosts.add("file-cdn.gitcode.com");
+        addReleaseHosts(redirectHosts, "api.gitcode.com");
       }
       // Track 1: Public GitHub Mirror Releases (works direct globally AND with GitHub proxy prefixes)
       if (cleanGithubRepo && fileName) {
@@ -188,12 +187,11 @@ export function buildCatalogArtifacts({
           priority: nextPriority++,
           url: `https://github.com/${cleanGithubRepo}/releases/download/${encodeURIComponent(releaseTag)}/${encodeURIComponent(fileName)}`,
         });
-        redirectHosts.add("objects.githubusercontent.com");
-        redirectHosts.add("release-assets.githubusercontent.com");
+        addReleaseHosts(redirectHosts, "github.com");
       }
       // Optional direct official upstream fallback URL
       if (!runtime && includeOfficialFallback && raw.upstreamUrl) {
-        const parsed = new URL(String(raw.upstreamUrl).trim());
+        const parsed = validateUpstreamUrl(raw.upstreamUrl, { allowTrustedDeliveryHttp: true });
         if (parsed.protocol === "https:") {
           sources.push({
             kind: "official",
@@ -207,40 +205,24 @@ export function buildCatalogArtifacts({
 
     if (sources.length === 0) {
       throw new Error(
-        `Entry ${slotKey} produced zero download sources (configure workerBaseUrl+objectKey, githubRepo+fileName, or explicit sources).`,
+        `Entry ${id}:${version}:${platform} produced zero download sources (configure workerBaseUrl+objectKey, githubRepo+fileName, or explicit sources).`,
       );
     }
 
-    const appEntry = {
-      id,
-      kind,
-      platform,
-      version,
-      installerKind,
-      sizeBytes,
-      sha256,
-      sources,
-    };
-    if (runtime) {
-      const match = verifyRelease(raw.claudeCodeRelease).find(t => t.platform === platform);
-      if (!match || match.version !== version || match.kind !== kind || match.installerKind !== installerKind ||
-          match.sizeBytes !== sizeBytes || match.sha256 !== sha256) throw new Error("Unsigned runtime metadata: " + slotKey);
-      appEntry.claudeCodeRelease = raw.claudeCodeRelease;
-    }
-    if (raw.releaseNotesUrl) appEntry.releaseNotesUrl = String(raw.releaseNotesUrl).trim();
-    if (raw.systemProductId) appEntry.systemProductId = String(raw.systemProductId).trim();
-    if (raw.binaryName) appEntry.binaryName = String(raw.binaryName).trim();
     apps.push(appEntry);
 
     checksumRows.push(`${sha256}  ${objectKey || fileName || `${id}-${version}-${platform}`}`);
   }
 
-  apps.sort((a, b) => a.id.localeCompare(b.id) || a.platform.localeCompare(b.platform) || a.version.localeCompare(b.version));
+  // The stable sort retains the per-slot release order above.
+  apps.sort((a, b) => a.id.localeCompare(b.id) || a.platform.localeCompare(b.platform) ||
+    (a.kind === "desktop" ? 0 : a.version.localeCompare(b.version)));
   checksumRows.sort();
 
   const manifest = {
     schemaVersion: 1,
     publishedAt,
+    ...(desktopHistory.length ? { desktopHistory } : {}),
     ...(redirectHosts.size > 0 ? { allowedRedirectHosts: [...redirectHosts].sort() } : {}),
     apps,
   };
