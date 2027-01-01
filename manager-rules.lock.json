@@ -1,7 +1,7 @@
 {
   "repository": "zanescope/CCA-App-Manager",
-  "commit": "31f686c83a2d55d5937529d327d7dfbc96943272",
-  "rules": "f19f205085e4f24547bebea47760982edf2f6156e1e97dd32edf9b7dd27509ca",
+  "commit": "3503ae33f4e7bbb3cbab6a044c18a1caee61b470",
+  "rules": "0bfeaa075a299ca372ea401c7be906456a350aaef43c2a6aaa2e63d8adc51520",
   "checksums": {
     "scripts/lib/client-version.mjs": "b3882aa40970f94547fd690df6ef2b4fe3c016eb834d8d042bbd342b9c9c4f9a",
     "scripts/lib/desktop-history.mjs": "920c74a8c0be0ce49c86279ccbe080173fecdb285839008e287681094823bcde",
