@@ -71,4 +71,4 @@ jobs:
       - name: Check installed copies, revisions, downgrades and version picker
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          npm run test:effects -- tests/frontend/client-version-governance.test.ts tests/frontend/catalog-version-order.test.ts tests/frontend/catalog-versions.test.jsx tests/frontend/catalog-download.test.jsx
+          npm run test:effects -- tests/frontend/client-version-governance.test.ts tests/frontend/catalog-version-order.test.ts tests/frontend/catalog-history.test.ts tests/frontend/catalog-versions.test.jsx tests/frontend/catalog-download.test.jsx

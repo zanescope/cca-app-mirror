@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { downloadAndHashFile, runProbeCycle } from "./probe-upstream.mjs";
 import { inspectDesktop } from "./lib/desktop-archive.mjs";
+import { restoreDesktopHistory } from "./restore-desktop-history.mjs";
 import { fetchRelease, verifyRelease, RUNTIME } from "./lib/claude-release.mjs";
 
 const DESKTOP = "claude-desktop";
@@ -101,10 +102,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
   const file = "state/manifest-state.json";
   const previousState = read(file);
-  const { state, changed, skipped, failures } = await sync({
-    config: read("upstream-sources.json"), previousState,
+  const config = read("upstream-sources.json");
+  const { state: probed, changed, skipped, failures } = await sync({
+    config, previousState,
     onFailure(id, err) { console.error("::error::" + id + " retained its previous catalog: " + err.message); },
     filterId: process.env.FILTER_ID, outDir: path.resolve("staging/downloads"),
+  });
+  const state = await restoreDesktopHistory(probed, config, {
+    repository: process.env.GITHUB_REPOSITORY, filterId: process.env.FILTER_ID,
   });
   const dirty = JSON.stringify(previousState.entries) !== JSON.stringify(state.entries)
     || JSON.stringify(previousState.history ?? {}) !== JSON.stringify(state.history ?? {});

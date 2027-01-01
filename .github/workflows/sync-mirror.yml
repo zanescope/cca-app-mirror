@@ -64,6 +64,9 @@ jobs:
     steps:
       - name: Checkout mirror repository
         uses: actions/checkout@v6
+        with:
+          # Recovery uses prior published receipts, never just asset names.
+          fetch-depth: 0
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v6

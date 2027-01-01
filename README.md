@@ -12,6 +12,10 @@
 
 ## 桌面版本与安装来源
 
+Codex、Claude 官网版和 Antigravity 共用一条历史处理流程。每个客户端和平台的当前版本存放在 `entries`，其余稳定版存放在 `history`，由同一个 `stableHistory` 函数排序去重。版本完整时，镜像按日常同步结果滚动保留最近五版，无需另行查询历史。管理器只需读取 `catalog.json`。
+
+对尚未积累够五版的旧目录，[历史恢复脚本](scripts/restore-desktop-history.mjs)在镜像同步过程中一次读取公开 Release 列表，并核对主分支历次发布的状态文件。仅当应用、平台、格式、版本、附件路径、大小和 SHA-256 均匹配时才回填。未通过包内检查的 MSIX 标签不能补位。只恢复归档记录，不重传旧文件，不复用滚动直链。真实库存不足的组合保留实际数量。
+
 镜像按 [manager-rules.lock.json](manager-rules.lock.json) 固定的 CCA-App-Manager 提交生成 v1 清单。`version` 保留查找标签，`appVersion` 表示应用内部版本，`packageVersion` 表示安装包修订或构建号，`packageFormat` 标明格式。没有依据的字段省略。各平台按应用版本排序，同版保留最高包修订，按 SHA-256 去重，最多列出五个稳定版。历史记录只使用归档地址。
 
 | Windows 安装方式 | 镜像记录 | 管理器比较对象 |
