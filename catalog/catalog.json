@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2027-01-01T16:39:21Z",
+  "publishedAt": "2027-01-02T01:06:53Z",
   "allowedRedirectHosts": [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
@@ -1234,6 +1234,26 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
+      "version": "26.1218.151242",
+      "installerKind": "native-installer",
+      "sizeBytes": 746941524,
+      "sha256": "ca37ef76582607f1d90ee4e5d01a9c190f764894a37cd8474b3563d07c7137ee",
+      "appVersion": "26.1218.151242",
+      "packageVersion": "49946",
+      "packageFormat": "zip",
+      "sources": [
+        {
+          "kind": "mirror",
+          "regionHint": "global",
+          "priority": 1,
+          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1218.151242/Codex-26.1218.151242-macos-arm64-pkg-49946.zip"
+        }
+      ]
+    },
+    {
+      "id": "codex-desktop",
+      "kind": "desktop",
+      "platform": "macos-arm64",
       "version": "26.1218.102019",
       "installerKind": "native-installer",
       "sizeBytes": 746945049,
@@ -1299,24 +1319,6 @@
           "regionHint": "global",
           "priority": 1,
           "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1215.22330/Codex-26.1215.22330-macos-arm64.zip"
-        }
-      ]
-    },
-    {
-      "id": "codex-desktop",
-      "kind": "desktop",
-      "platform": "macos-arm64",
-      "version": "26.1212.42035",
-      "installerKind": "native-installer",
-      "sizeBytes": 719001886,
-      "sha256": "aa2f69b873cb77fb5923325e4d74a68b2c59fac11f445a6e9a2705bb90670052",
-      "packageFormat": "zip",
-      "sources": [
-        {
-          "kind": "mirror",
-          "regionHint": "global",
-          "priority": 1,
-          "url": "https://github.com/zanescope/cca-app-mirror/releases/download/codex-desktop-26.1212.42035/Codex-26.1212.42035-macos-arm64.zip"
         }
       ]
     },

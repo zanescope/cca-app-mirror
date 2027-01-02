@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T16:39:20Z",
+  "updatedAt": "2027-01-02T01:06:53Z",
   "entries": {
     "codex-desktop:windows-x64": {
       "id": "codex-desktop",
@@ -56,15 +56,18 @@
       "id": "codex-desktop",
       "kind": "desktop",
       "platform": "macos-arm64",
-      "version": "26.1218.102019",
+      "version": "26.1218.151242",
       "installerKind": "native-installer",
-      "sizeBytes": 746945049,
-      "sha256": "83c14e62bf4930b4bdc5b4c9898b6d4db389dbd9c1c976a88b4837afef9372cd",
-      "fileName": "Codex-26.1218.102019-macos-arm64.zip",
-      "objectKey": "codex-desktop/26.1218.102019/macos-arm64/Codex-26.1218.102019-macos-arm64.zip",
-      "releaseTag": "codex-desktop-26.1218.102019",
-      "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.102019.zip",
-      "syncedAt": "2026-12-28T19:48:45Z"
+      "sizeBytes": 746941524,
+      "sha256": "ca37ef76582607f1d90ee4e5d01a9c190f764894a37cd8474b3563d07c7137ee",
+      "appVersion": "26.1218.151242",
+      "packageVersion": "49946",
+      "packageFormat": "zip",
+      "fileName": "Codex-26.1218.151242-macos-arm64-pkg-49946.zip",
+      "objectKey": "codex-desktop/26.1218.151242/macos-arm64/Codex-26.1218.151242-macos-arm64-pkg-49946.zip",
+      "releaseTag": "codex-desktop-26.1218.151242",
+      "upstreamUrl": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.151242.zip",
+      "syncedAt": "2027-01-02T01:06:51Z"
     },
     "claude-desktop:macos-arm64": {
       "id": "claude-desktop",
@@ -882,6 +885,19 @@
         "id": "codex-desktop",
         "kind": "desktop",
         "platform": "macos-arm64",
+        "version": "26.1218.102019",
+        "installerKind": "native-installer",
+        "sizeBytes": 746945049,
+        "sha256": "83c14e62bf4930b4bdc5b4c9898b6d4db389dbd9c1c976a88b4837afef9372cd",
+        "fileName": "Codex-26.1218.102019-macos-arm64.zip",
+        "objectKey": "codex-desktop/26.1218.102019/macos-arm64/Codex-26.1218.102019-macos-arm64.zip",
+        "releaseTag": "codex-desktop-26.1218.102019",
+        "syncedAt": "2026-12-28T19:48:45Z"
+      },
+      {
+        "id": "codex-desktop",
+        "kind": "desktop",
+        "platform": "macos-arm64",
         "version": "26.1218.51550",
         "installerKind": "native-installer",
         "sizeBytes": 746947955,
@@ -916,19 +932,6 @@
         "objectKey": "codex-desktop/26.1215.22330/macos-arm64/Codex-26.1215.22330-macos-arm64.zip",
         "releaseTag": "codex-desktop-26.1215.22330",
         "syncedAt": "2026-12-17T18:56:37Z"
-      },
-      {
-        "id": "codex-desktop",
-        "kind": "desktop",
-        "platform": "macos-arm64",
-        "version": "26.1212.42035",
-        "installerKind": "native-installer",
-        "sizeBytes": 719001886,
-        "sha256": "aa2f69b873cb77fb5923325e4d74a68b2c59fac11f445a6e9a2705bb90670052",
-        "fileName": "Codex-26.1212.42035-macos-arm64.zip",
-        "objectKey": "codex-desktop/26.1212.42035/macos-arm64/Codex-26.1212.42035-macos-arm64.zip",
-        "releaseTag": "codex-desktop-26.1212.42035",
-        "syncedAt": "2026-12-16T07:56:28Z"
       }
     ],
     "antigravity-desktop:windows-x64": [

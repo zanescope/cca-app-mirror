@@ -48,7 +48,6 @@
 a05b03499dfd6673ed310e7c09dd692e72bb9dcbe8bfe645912e7fcbffadd432  claude-code-runtime/2.1.352/macos-x64/Claude-Code-2.1.352-macos-x64.zst
 a4da0f7302725d581a6d6d13dc1e0aa48f92ef8985ac82919cd4a8461f04a1ab  claude-code-runtime/2.1.358/windows-arm64/Claude-Code-2.1.358-windows-arm64.zst
 a95a0cb20fe5bc0119696f2f9fcc2cb77dec511c712816c8b963e81efb0581dd  claude-desktop/20.10192.0/windows-x64/Claude-20.10192.0-windows-x64.exe
-aa2f69b873cb77fb5923325e4d74a68b2c59fac11f445a6e9a2705bb90670052  codex-desktop/26.1212.42035/macos-arm64/Codex-26.1212.42035-macos-arm64.zip
 ab4ef419b2ae1d0e49928903d62343b4591fa45c82169d3fc48dd09ed4de8a03  claude-code-runtime/2.1.352/macos-arm64/Claude-Code-2.1.352-macos-arm64.zst
 ade3ec381d7fc6af66345d12a76290387ad6dce70c29850d60c6a83cf4a141a6  claude-code-runtime/2.1.355/macos-arm64/Claude-Code-2.1.355-macos-arm64.zst
 b4182c37a38a98a48b48e0d578f4a5af97ec6994f9dc590a3487ee0ec4276a82  claude-desktop/20.3155.1/linux-x64/Claude-20.3155.1-linux-x64.deb
@@ -62,6 +61,7 @@ c784cd8f3c195f21e593a54f6b918727a4b257af7b148655e08d5ada595d0bf4  codex-desktop/
 c7b5fbd26effa3ae3de5dfd302e590cba4e4fc334869b5010550899d2440512c  claude-code-runtime/2.1.354/linux-arm64/Claude-Code-2.1.354-linux-arm64.zst
 c888bfe3f0a73d6ed1c48607bd6bd78ba97fe46787bf3d01e041503b15ccb239  antigravity-desktop/2.41.3/linux-x64/Antigravity-2.41.3-linux-x64.deb
 c8dac12ed4fc2bfb8cb8c4cffde6069229f1a1e70ec3d6f550afd621dc13299b  codex-desktop/26.1218.51550/macos-arm64/Codex-26.1218.51550-macos-arm64.zip
+ca37ef76582607f1d90ee4e5d01a9c190f764894a37cd8474b3563d07c7137ee  codex-desktop/26.1218.151242/macos-arm64/Codex-26.1218.151242-macos-arm64-pkg-49946.zip
 cf6de227d08983f21944e3df51c447c1789e523f9f5f5ca0bf7205ad8d5ae93a  claude-desktop/20.3155.1/windows-x64/Claude-20.3155.1-windows-x64.exe
 d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912  codex-desktop/26.1218.102019/windows-x64/Codex-26.1218.102019-windows-x64.msix
 e0e4c62c5d9c9ae6b8c66104ab3dedca89d8b702fddd21a219a44e4a57a18426  claude-code-runtime/2.1.355/linux-x64/Claude-Code-2.1.355-linux-x64.zst
